@@ -1,0 +1,1578 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matematika Kelas 11 — Belajar Bareng Faiz</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231a2744'/><text x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-size='36' font-family='serif'>📐</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:#141e35; --navy2:#1d2d52; --navy3:#253566; --navy4:#2e3f80;
+  --gold:#f0a830; --gold2:#f8c85a; --gold3:#fff0c8;
+  --cream:#fdfaf4; --cream2:#f5efe0; --cream3:#ede4cc;
+  --ink:#1a1828; --ink2:#45425a; --ink3:#8a87a0;
+  --blue:#2563eb; --blue2:#3b82f6; --blue3:#dbeafe;
+  --green:#166534; --green2:#dcfce7;
+  --red:#991b1b; --red2:#fee2e2;
+  --purple:#5b21b6; --purple2:#ede9fe;
+  --teal:#0f766e; --teal2:#ccfbf1;
+  --amber:#92400e; --amber2:#fef3c7;
+  --r:10px; --r2:14px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--cream);color:var(--ink);line-height:1.75;font-size:15px;}
+
+/* SIDEBAR */
+.sidebar{position:fixed;top:0;left:0;width:272px;height:100vh;background:var(--navy);overflow-y:auto;z-index:200;display:flex;flex-direction:column;border-right:1px solid rgba(255,255,255,0.06);}
+.sidebar::-webkit-scrollbar{width:4px;}
+.sidebar::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.1);border-radius:2px;}
+.sb-brand{padding:1.4rem 1.5rem 1.1rem;border-bottom:1px solid rgba(255,255,255,0.07);display:flex;align-items:center;gap:0.75rem;}
+.sb-brand .icon-wrap{width:38px;height:38px;background:linear-gradient(135deg,var(--gold) 0%,var(--gold2) 100%);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;box-shadow:0 2px 8px rgba(240,168,48,0.4);}
+.sb-brand .info .title{font-family:'Playfair Display',serif;font-size:0.95rem;color:white;font-weight:600;line-height:1.2;}
+.sb-brand .info .sub{font-size:0.68rem;color:rgba(255,255,255,0.42);margin-top:1px;}
+.sb-section-label{font-size:0.62rem;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.3);font-weight:600;padding:1.1rem 1.5rem 0.4rem;}
+.nav-item{display:flex;align-items:center;gap:0.65rem;padding:0.58rem 1.5rem;cursor:pointer;color:rgba(255,255,255,0.58);font-size:0.82rem;font-weight:500;border-left:2.5px solid transparent;transition:all 0.15s ease;}
+.nav-item:hover{color:rgba(255,255,255,0.88);background:rgba(255,255,255,0.05);}
+.nav-item.active{color:var(--gold);border-left-color:var(--gold);background:rgba(240,168,48,0.08);}
+.nav-item .nav-num{width:22px;height:22px;border-radius:6px;background:rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;font-size:0.68rem;font-weight:700;flex-shrink:0;color:rgba(255,255,255,0.5);transition:all 0.15s;}
+.nav-item.active .nav-num{background:rgba(240,168,48,0.2);color:var(--gold);}
+.nav-item .nav-badge{margin-left:auto;font-size:0.6rem;font-weight:700;padding:2px 6px;border-radius:100px;background:rgba(240,168,48,0.15);color:var(--gold);}
+
+/* MAIN */
+.main{margin-left:272px;min-height:100vh;}
+.page{display:none;}
+.page.active{display:block;}
+
+/* HERO */
+.hero{background:var(--navy);padding:3.5rem 3.5rem 2.8rem;position:relative;overflow:hidden;}
+.hero-deco{position:absolute;pointer-events:none;}
+.hero-deco.c1{top:-60px;right:-60px;width:280px;height:280px;border-radius:50%;border:1.5px solid rgba(240,168,48,0.12);}
+.hero-deco.c2{bottom:-80px;right:100px;width:200px;height:200px;border-radius:50%;border:1px solid rgba(240,168,48,0.07);}
+.hero-deco.c3{top:40px;right:220px;width:80px;height:80px;border-radius:50%;background:rgba(240,168,48,0.04);}
+.hero-tag{display:inline-flex;align-items:center;gap:0.4rem;background:rgba(240,168,48,0.15);color:var(--gold);font-size:0.72rem;font-weight:600;padding:0.3rem 0.85rem;border-radius:100px;margin-bottom:1rem;letter-spacing:0.05em;border:1px solid rgba(240,168,48,0.2);}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3vw,2.6rem);color:white;line-height:1.2;margin-bottom:0.65rem;font-weight:700;}
+.hero h1 em{color:var(--gold);font-style:italic;}
+.hero p{color:rgba(255,255,255,0.58);font-size:0.9rem;max-width:480px;line-height:1.7;}
+.hero-chips{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:1.5rem;}
+.hero-chip{background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.75);font-size:0.76rem;font-weight:500;padding:0.35rem 0.85rem;border-radius:100px;cursor:pointer;border:1px solid rgba(255,255,255,0.1);transition:all 0.15s;}
+.hero-chip:hover{background:var(--gold);color:var(--navy);border-color:var(--gold);}
+
+/* CONTENT */
+.content{padding:2.5rem 3.5rem;max-width:900px;}
+
+/* SECTION CARDS */
+.sc{background:white;border-radius:var(--r2);border:1px solid #e6dfc8;margin-bottom:1.25rem;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,0.04);}
+.sc-head{display:flex;align-items:center;gap:0.8rem;padding:1.05rem 1.3rem;background:var(--navy);cursor:pointer;user-select:none;transition:filter 0.15s;}
+.sc-head:hover{filter:brightness(1.12);}
+.sc-icon{width:34px;height:34px;background:rgba(240,168,48,0.18);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+.sc-head h2{font-family:'Playfair Display',serif;font-size:1.05rem;color:white;font-weight:600;flex:1;line-height:1.3;}
+.sc-arrow{color:var(--gold);font-size:1rem;transition:transform 0.22s ease;}
+.sc.open .sc-arrow{transform:rotate(180deg);}
+.sc-body{display:none;padding:1.6rem 1.5rem;}
+.sc.open .sc-body{display:block;}
+
+/* TYPOGRAPHY */
+.sc-body p{margin-bottom:0.9rem;line-height:1.8;color:var(--ink);}
+.sc-body h3{font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--navy2);margin:1.6rem 0 0.65rem;padding-left:0.9rem;border-left:3px solid var(--gold);}
+.sc-body h4{font-size:0.88rem;font-weight:600;color:var(--navy3);margin:1.1rem 0 0.4rem;}
+.sc-body strong{color:var(--navy2);font-weight:600;}
+
+/* RUMUS */
+.rumus{background:linear-gradient(135deg,#fffdf5 0%,#fdf6e0 100%);border:1px solid #e8d898;border-left:4px solid var(--gold);border-radius:var(--r);padding:1.1rem 1.25rem;margin:1rem 0;}
+.rumus-label{font-size:0.67rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--amber);font-weight:700;margin-bottom:0.6rem;}
+.rumus .formula{font-family:'JetBrains Mono',monospace;font-size:0.9rem;color:var(--navy);line-height:1.9;font-weight:500;white-space:pre-wrap;}
+.rumus .formula .hi{color:var(--red);font-weight:700;}
+.rumus .ket{margin-top:0.75rem;padding-top:0.65rem;border-top:1px dashed #d8c878;font-size:0.82rem;color:var(--ink2);line-height:1.65;}
+.rumus .ket li{margin-left:1.1rem;margin-bottom:0.3rem;}
+
+/* CONTOH */
+.contoh{border:1px solid #ddd6fe;border-left:4px solid var(--purple);border-radius:var(--r);padding:1.05rem 1.2rem;margin:1rem 0;background:#fdfcff;}
+.contoh-label{font-size:0.67rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--purple);font-weight:700;margin-bottom:0.55rem;}
+.contoh .soal{font-size:0.91rem;color:var(--ink);margin-bottom:0.75rem;line-height:1.7;}
+.jawab-btn{background:var(--navy);color:white;border:none;padding:0.4rem 1.05rem;border-radius:7px;font-size:0.78rem;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;transition:all 0.15s;}
+.jawab-btn:hover{background:var(--navy3);}
+.jawaban{display:none;margin-top:0.85rem;}
+.jawaban .step{background:var(--purple2);border-radius:7px;padding:0.5rem 0.85rem;margin:0.35rem 0;font-size:0.86rem;color:var(--ink);line-height:1.7;font-family:'JetBrains Mono',monospace;}
+.jawaban .step.prose{font-family:'Plus Jakarta Sans',sans-serif;background:#f8f6ff;}
+.jawaban .hasil{background:var(--navy);color:var(--gold2);padding:0.55rem 0.9rem;border-radius:7px;margin-top:0.5rem;font-weight:600;font-size:0.88rem;font-family:'JetBrains Mono',monospace;}
+
+/* INFO/WARN BOXES */
+.info-box{background:#eff6ff;border:1px solid #bfdbfe;border-left:4px solid var(--blue2);border-radius:var(--r);padding:0.9rem 1.1rem;margin:0.9rem 0;font-size:0.87rem;color:var(--ink);}
+.info-label{font-size:0.67rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--blue);font-weight:700;margin-bottom:0.4rem;}
+.warn-box{background:var(--amber2);border:1px solid #fcd34d;border-left:4px solid #f59e0b;border-radius:var(--r);padding:0.9rem 1.1rem;margin:0.9rem 0;font-size:0.87rem;color:var(--ink);}
+.warn-label{font-size:0.67rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--amber);font-weight:700;margin-bottom:0.4rem;}
+.success-box{background:var(--green2);border:1px solid #86efac;border-left:4px solid #22c55e;border-radius:var(--r);padding:0.9rem 1.1rem;margin:0.9rem 0;font-size:0.87rem;color:var(--ink);}
+.success-label{font-size:0.67rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--green);font-weight:700;margin-bottom:0.4rem;}
+
+/* TABLES */
+.mtable{width:100%;border-collapse:collapse;font-size:0.84rem;margin:0.9rem 0;border-radius:var(--r);overflow:hidden;border:1px solid #e6dfc8;}
+.mtable th{background:var(--navy2);color:var(--gold2);padding:0.65rem 0.9rem;text-align:left;font-weight:600;font-size:0.78rem;letter-spacing:0.03em;}
+.mtable td{padding:0.6rem 0.9rem;border-bottom:1px solid #f0e8d0;color:var(--ink);vertical-align:top;line-height:1.6;}
+.mtable tr:last-child td{border-bottom:none;}
+.mtable tr:nth-child(even) td{background:#fdfaf4;}
+.mtable tr:hover td{background:#f5f0ff;}
+.mtable td.mono{font-family:'JetBrains Mono',monospace;font-size:0.82rem;}
+
+/* MATRIX */
+.matrix-wrap{display:flex;align-items:flex-start;flex-wrap:wrap;gap:1.5rem;margin:1rem 0;}
+.matrix-block{display:flex;flex-direction:column;align-items:center;gap:0.35rem;}
+.matrix-name{font-size:0.75rem;color:var(--ink3);font-style:italic;}
+.matrix{display:inline-flex;align-items:center;}
+.matrix-bracket-l,.matrix-bracket-r{font-size:2.2rem;color:var(--navy);line-height:1;font-weight:300;}
+.matrix-inner{display:grid;gap:4px 16px;padding:0.4rem 0.2rem;}
+.matrix-inner span{font-family:'JetBrains Mono',monospace;font-size:0.88rem;text-align:center;color:var(--navy);min-width:24px;display:inline-block;}
+.matrix-inner span.hi{color:var(--red);font-weight:700;}
+.matrix-inner span.lo{color:var(--blue);font-weight:600;}
+.matrix-eq{font-size:1.2rem;color:var(--navy);align-self:center;font-weight:600;}
+
+/* FUNC DIAGRAM */
+.func-diagram{display:flex;align-items:center;gap:0;margin:1rem 0;overflow-x:auto;padding:0.5rem 0;}
+.func-box{background:white;border:1.5px solid #e6dfc8;border-radius:var(--r);padding:0.75rem 1rem;text-align:center;min-width:80px;box-shadow:0 1px 4px rgba(0,0,0,0.06);}
+.func-box .label{font-size:0.68rem;color:var(--ink3);margin-bottom:0.2rem;}
+.func-box .val{font-family:'JetBrains Mono',monospace;font-size:0.88rem;color:var(--navy);font-weight:600;}
+.func-arrow{flex:1;min-width:50px;height:2px;background:var(--gold);position:relative;margin:0 -1px;align-self:center;}
+.func-arrow::after{content:'▶';position:absolute;right:-8px;top:50%;transform:translateY(-50%);color:var(--gold);font-size:0.8rem;}
+.func-arrow .fa-label{position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:0.7rem;color:var(--ink3);white-space:nowrap;font-family:'JetBrains Mono',monospace;}
+.func-box.gold{background:var(--navy);border-color:var(--navy);}
+.func-box.gold .label{color:rgba(255,255,255,0.5);}
+.func-box.gold .val{color:var(--gold);}
+
+/* MISC */
+.fh{display:inline-block;background:var(--gold3);border:1px solid #e8d898;border-radius:5px;padding:0 4px;font-family:'JetBrains Mono',monospace;font-size:0.88em;color:var(--navy);}
+.divider{height:1px;margin:1.5rem 0;background:linear-gradient(to right,var(--gold),transparent);opacity:0.35;}
+.step-list{counter-reset:step;margin:0.75rem 0;}
+.step-list li{counter-increment:step;display:flex;gap:0.75rem;align-items:flex-start;margin-bottom:0.6rem;font-size:0.88rem;}
+.step-list li::before{content:counter(step);min-width:22px;height:22px;background:var(--navy);color:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.72rem;font-weight:700;flex-shrink:0;margin-top:2px;}
+.pills{display:flex;flex-wrap:wrap;gap:0.4rem;margin:0.6rem 0;}
+.pill{font-size:0.74rem;font-weight:600;padding:0.22rem 0.65rem;border-radius:100px;}
+.pill.blue{background:var(--blue3);color:var(--blue);}
+.pill.green{background:var(--green2);color:var(--green);}
+.pill.red{background:var(--red2);color:var(--red);}
+.pill.purple{background:var(--purple2);color:var(--purple);}
+.pill.gold{background:var(--gold3);color:var(--amber);}
+.pill.teal{background:var(--teal2);color:var(--teal);}
+
+/* HOME */
+.home-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.5rem;}
+.home-card{background:white;border:1px solid #e6dfc8;border-radius:var(--r2);padding:1.35rem;cursor:pointer;transition:all 0.18s;position:relative;overflow:hidden;}
+.home-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold2));transform:scaleX(0);transform-origin:left;transition:transform 0.2s ease;}
+.home-card:hover::before{transform:scaleX(1);}
+.home-card:hover{border-color:var(--gold);box-shadow:0 4px 16px rgba(0,0,0,0.08);transform:translateY(-2px);}
+.hc-sem{font-size:0.67rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.55rem;}
+.hc-sem.s1{color:var(--blue);}
+.hc-sem.s2{color:var(--teal);}
+.home-card h3{font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--navy);margin-bottom:0.45rem;}
+.home-card p{font-size:0.79rem;color:var(--ink2);line-height:1.55;}
+.hc-footer{display:flex;align-items:center;justify-content:space-between;margin-top:1rem;}
+.hc-count{font-size:0.72rem;color:var(--ink3);}
+.hc-arrow{color:var(--gold);font-size:1.1rem;font-weight:700;}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:0.75rem;margin-bottom:1.5rem;}
+.stat-card{background:var(--navy);border-radius:var(--r2);padding:1.1rem;text-align:center;}
+.stat-card .num{font-family:'Playfair Display',serif;font-size:2rem;color:var(--gold);font-weight:700;}
+.stat-card .lbl{font-size:0.72rem;color:rgba(255,255,255,0.5);margin-top:0.2rem;}
+
+/* RESPONSIVE */
+@media(max-width:820px){
+  .sidebar{width:100%;height:auto;position:relative;display:none;}
+  .sidebar.open{display:flex;}
+  .main{margin-left:0;}
+  .content{padding:1.5rem;}
+  .hero{padding:2rem 1.5rem;}
+  .home-grid{grid-template-columns:1fr;}
+  .stat-row{grid-template-columns:1fr 1fr;}
+  .hamburger{display:flex!important;}
+}
+.hamburger{display:none;position:fixed;top:1rem;right:1rem;background:var(--navy);color:var(--gold);border:1px solid rgba(240,168,48,0.3);width:42px;height:42px;border-radius:10px;font-size:1.15rem;cursor:pointer;z-index:300;align-items:center;justify-content:center;}
+</style>
+</head>
+<body>
+<button class="hamburger" onclick="toggleSidebar()">☰</button>
+<nav class="sidebar" id="sidebar">
+  <div class="sb-brand">
+    <div class="icon-wrap">📐</div>
+    <div class="info">
+      <div class="title">Mat. Kelas 11</div>
+      <div class="sub">Kurikulum Merdeka 2025/26</div>
+    </div>
+  </div>
+  <div class="sb-section-label">Halaman Utama</div>
+  <div class="nav-item active" onclick="showPage('home')" id="nav-home"><span class="nav-num">⌂</span> Beranda</div>
+  <div class="sb-section-label">Semester 1</div>
+  <div class="nav-item" onclick="showPage('bab1')" id="nav-bab1"><span class="nav-num">1</span> Persamaan & Fungsi Kuadrat</div>
+  <div class="nav-item" onclick="showPage('bab2')" id="nav-bab2"><span class="nav-num">2</span> Komposisi & Invers Fungsi <span class="nav-badge">Detail</span></div>
+  <div class="nav-item" onclick="showPage('bab3')" id="nav-bab3"><span class="nav-num">3</span> Matriks <span class="nav-badge">Lengkap</span></div>
+  <div class="sb-section-label">Semester 2</div>
+  <div class="nav-item" onclick="showPage('bab4')" id="nav-bab4"><span class="nav-num">4</span> Persamaan Lingkaran <span class="nav-badge">Detail</span></div>
+  <div class="nav-item" onclick="showPage('bab5')" id="nav-bab5"><span class="nav-num">5</span> Peluang</div>
+</nav>
+<div class="main">
+<!-- HOME -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-deco c1"></div><div class="hero-deco c2"></div><div class="hero-deco c3"></div>
+    <div class="hero-tag">📚 Belajar Bareng Claude</div>
+    <h1>Matematika Kelas 11<br><em>Lengkap, Detail & Siap UAS</em></h1>
+    <p>Semua materi Semester 1 hingga 2 — penjelasan mendalam, rumus lengkap, contoh soal dengan pembahasan step-by-step.</p>
+    <div class="hero-chips">
+      <div class="hero-chip" onclick="showPage('bab1')">📐 Kuadrat</div>
+      <div class="hero-chip" onclick="showPage('bab2')">🔗 Komposisi & Invers</div>
+      <div class="hero-chip" onclick="showPage('bab3')">📊 Matriks</div>
+      <div class="hero-chip" onclick="showPage('bab4')">⭕ Lingkaran</div>
+      <div class="hero-chip" onclick="showPage('bab5')">🎲 Peluang</div>
+    </div>
+  </div>
+  <div class="content">
+    <div class="stat-row">
+      <div class="stat-card"><div class="num">5</div><div class="lbl">Bab Materi</div></div>
+      <div class="stat-card"><div class="num">40+</div><div class="lbl">Contoh Soal</div></div>
+      <div class="stat-card"><div class="num">2</div><div class="lbl">Semester</div></div>
+    </div>
+    <div class="home-grid">
+      <div class="home-card" onclick="showPage('bab1')">
+        <div class="hc-sem s1">Semester 1 — Bab 1</div>
+        <h3>Persamaan & Fungsi Kuadrat</h3>
+        <p>Faktorisasi, rumus ABC, diskriminan, Vieta, grafik parabola, titik puncak</p>
+        <div class="hc-footer"><span class="hc-count">3 sub-bab</span><span class="hc-arrow">→</span></div>
+      </div>
+      <div class="home-card" onclick="showPage('bab2')">
+        <div class="hc-sem s1">Semester 1 — Bab 2</div>
+        <h3>Komposisi & Invers Fungsi</h3>
+        <p>f∘g dan g∘f mendalam, mencari fungsi dari komposisi, invers fungsi pecahan, soal UAS</p>
+        <div class="hc-footer"><span class="hc-count">4 sub-bab</span><span class="hc-arrow">→</span></div>
+      </div>
+      <div class="home-card" onclick="showPage('bab3')">
+        <div class="hc-sem s1">Semester 1 — Bab 3</div>
+        <h3>Matriks</h3>
+        <p>Operasi lengkap, determinan Sarrus, invers, persamaan matriks, soal kompleks UAS</p>
+        <div class="hc-footer"><span class="hc-count">6 sub-bab</span><span class="hc-arrow">→</span></div>
+      </div>
+      <div class="home-card" onclick="showPage('bab4')">
+        <div class="hc-sem s2">Semester 2 — Bab 4</div>
+        <h3>Persamaan Lingkaran</h3>
+        <p>Dua bentuk, melengkapkan kuadrat, posisi titik & garis, garis singgung 3 kasus</p>
+        <div class="hc-footer"><span class="hc-count">5 sub-bab</span><span class="hc-arrow">→</span></div>
+      </div>
+      <div class="home-card" onclick="showPage('bab5')">
+        <div class="hc-sem s2">Semester 2 — Bab 5</div>
+        <h3>Peluang</h3>
+        <p>Kaidah pencacahan, permutasi, kombinasi, peluang, kejadian majemuk & bersyarat</p>
+        <div class="hc-footer"><span class="hc-count">4 sub-bab</span><span class="hc-arrow">→</span></div>
+      </div>
+    </div>
+    <div class="info-box" style="margin-top:1.5rem">
+      <div class="info-label">💡 Cara Pakai</div>
+      Klik bab di sidebar → buka tiap section → baca materi → kerjain soal sendiri dulu → baru klik <strong>"Lihat Jawaban"</strong>. Baca urut ya, bab saling nyambung! 🔥
+    </div>
+  </div>
+</div>
+
+<!-- BAB 1 -->
+<div class="page" id="page-bab1">
+  <div class="hero"><div class="hero-deco c1"></div><div class="hero-deco c2"></div>
+    <div class="hero-tag">Semester 1 · Bab 1</div>
+    <h1>Persamaan &<br><em>Fungsi Kuadrat</em></h1>
+    <p>Materi fundamental yang jadi dasar banyak bab lain. Kuasai ini dengan baik!</p>
+  </div>
+  <div class="content">
+    <div class="sc open">
+      <div class="sc-head" onclick="tog(this)"><div class="sc-icon">📐</div><h2>1.1 — Persamaan Kuadrat & Cara Menyelesaikan</h2><span class="sc-arrow">▾</span></div>
+      <div class="sc-body">
+        <p>Persamaan kuadrat adalah persamaan dengan pangkat tertinggi variabelnya adalah <strong>2</strong>.</p>
+        <div class="rumus"><div class="rumus-label">📌 Bentuk Umum</div><div class="formula">ax² + bx + c = 0   (a ≠ 0)</div></div>
+        <h3>Cara 1: Faktorisasi</h3>
+        <p>Untuk <span class="fh">a = 1</span>: cari p dan q sehingga <span class="fh">p + q = b</span> dan <span class="fh">p × q = c</span>, lalu tulis <span class="fh">(x+p)(x+q) = 0</span>.</p>
+        <div class="contoh"><div class="contoh-label">✏️ Contoh Soal</div>
+          <div class="soal">Selesaikan: x² − 7x + 12 = 0</div>
+          <button class="jawab-btn" onclick="togJ(this)">👁 Lihat Jawaban</button>
+          <div class="jawaban">
+            <div class="step">Cari p,q: p+q=−7 dan p×q=12 → p=−3, q=−4</div>
+            <div class="step">(x−3)(x−4) = 0</div>
+            <div class="hasil">∴ x₁ = 3,  x₂ = 4</div>
+          </div>
+        </div>
+        <h3>Cara 2: Rumus ABC (Paling Universal)</h3>
+        <div class="rumus"><div class="rumus-label">📌 Rumus ABC — Hafalkan!</div>
+          <div class="formula">x = (−b ± √(b² − 4ac)) / 2a
+
+x₁ = (−b + √D) / 2a
+x₂ = (−b − √D) / 2a</div>
+        </div>
+        <div class="contoh"><div class="contoh-label">✏️ Contoh Soal</div>
+          <div class="soal">Selesaikan: 2x² − 5x + 2 = 0 dengan rumus ABC</div>
+          <button class="jawab-btn" onclick="togJ(this)">👁 Lihat Jawaban</button>
+          <div class="jawaban">
+            <div class="step">a=2, b=−5, c=2 → D = 25−16 = 9</div>
+            <div class="step">x = (5 ± 3) / 4</div>
+            <div class="step">x₁ = 8/4 = 2   |   x₂ = 2/4 = ½</div>
+            <div class="hasil">∴ x₁ = 2,  x₂ = ½</div>
+          </div>
+        </div>
+        <h3>Cara 3: Melengkapkan Kuadrat Sempurna</h3>
+        <ol class="step-list">
+          <li>Bagi semua suku dengan a (buat koef. x² = 1)</li>
+          <li>Pindahkan c ke kanan ruas</li>
+          <li>Tambah (b/2)² di kedua ruas</li>
+          <li>Faktorkan sisi kiri menjadi (x + b/2)²</li>
+          <li>Akarkan kedua sisi → selesai</li>
+        </ol>
+        <div class="contoh"><div class="contoh-label">✏️ Contoh Soal</div>
+          <div class="soal">Selesaikan: x² + 6x − 7 = 0 dengan melengkapkan kuadrat</div>
+          <button class="jawab-btn" onclick="togJ(this)">👁 Lihat Jawaban</button>
+          <div class="jawaban">
+            <div class="step">x² + 6x = 7</div>
+            <div class="step">Tambah (6/2)²=9: x²+6x+9 = 7+9 = 16</div>
+            <div class="step">(x+3)² = 16  →  x+3 = ±4</div>
+            <div class="step">x₁ = −3+4 = 1   |   x₂ = −3−4 = −7</div>
+            <div class="hasil">∴ x₁ = 1,  x₂ = −7</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="sc">
+      <div class="sc-head" onclick="tog(this)"><div class="sc-icon">🔍</div><h2>1.2 — Diskriminan & Teorema Vieta</h2><span class="sc-arrow">▾</span></div>
+      <div class="sc-body">
+        <div class="rumus"><div class="rumus-label">📌 Diskriminan</div><div class="formula">D = b² − 4ac</div></div>
+        <table class="mtable">
+          <tr><th>Nilai D</th><th>Jenis Akar</th><th>Grafik</th></tr>
+          <tr><td>D &gt; 0</td><td>2 akar real berbeda</td><td>Parabola memotong sb-x di 2 titik</td></tr>
+          <tr><td>D = 0</td><td>2 akar real kembar</td><td>Parabola menyinggung sb-x</td></tr>
+          <tr><td>D &lt; 0</td><td>Tidak ada akar real</td><td>Parabola tidak menyentuh sb-x</td></tr>
+        </table>
+        <h3>Teorema Vieta — Hubungan Akar-akar</h3>
+        <div class="rumus"><div class="rumus-label">📌 Tanpa perlu cari x₁ dan x₂!</div>
+          <div class="formula">x₁ + x₂ = −b/a    (jumlah akar)
+x₁ · x₂  = c/a    (hasil kali akar)</div>
+        </div>
+        <div class="contoh"><div class="contoh-label">✏️ Soal Vieta — Sering UAS</div>
+          <div class="soal">Akar-akar 3x² + px − 6 = 0 adalah x₁ dan x₂. Diketahui x₁·x₂ = −2. Tentukan p jika x₁+x₂ = 4!</div>
+          <button class="jawab-btn" onclick="togJ(this)">👁 Lihat Jawaban</button>
+          <div class="jawaban">
+            <div class="step">x₁·x₂ = c/a = −6/3 = −2 ✓ (konsisten)</div>
+            <div class="step">x₁+x₂ = −p/3 = 4  →  −p = 12  →  p = −12</div>
+            <div class="hasil">∴ p = −12</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="sc">
+      <div class="sc-head" onclick="tog(this)"><div class="sc-icon">📈</div><h2>1.3 — Fungsi Kuadrat & Grafik Parabola</h2><span class="sc-arrow">▾</span></div>
+      <div class="sc-body">
+        <div class="rumus"><div class="rumus-label">📌 Poin Penting Grafik f(x) = ax² + bx + c</div>
+          <div class="formula">Titik Puncak:   xp = −b/2a ,  yp = −D/4a = f(xp)
+Sumbu Simetri:  x = −b/2a
+Potong sb-x:    selesaikan ax²+bx+c = 0
+Potong sb-y:    titik (0, c)
+
+a > 0 → terbuka ke atas ∪  → nilai MINIMUM di puncak
+a < 0 → terbuka ke bawah ∩ → nilai MAKSIMUM di puncak</div>
+        </div>
+        <div class="contoh"><div class="contoh-label">✏️ Soal Lengkap — Analisis Parabola</div>
+          <div class="soal">Untuk f(x) = −x² + 4x + 5, tentukan: arah, puncak, sumbu simetri, titik potong sb-x dan sb-y, nilai maksimum.</div>
+          <button class="jawab-btn" onclick="togJ(this)">👁 Lihat Jawaban</button>
+          <div class="jawaban">
+            <div class="step prose">a=−1 &lt; 0 → parabola terbuka ke BAWAH ∩</div>
+            <div class="step">D = 16 − 4(−1)(5) = 36</div>
+            <div class="step">xp = −4/(2·−1) = 2   |   yp = −36/(4·−1) = 9 → Puncak (2, 9)</div>
+            <div class="step">Sumbu simetri: x = 2</div>
+            <div class="step">Sb-x: −x²+4x+5=0 → x²−4x−5=0 → (x−5)(x+1)=0 → x=5 atau x=−1</div>
+            <div class="step">Sb-y: f(0) = 5 → titik (0, 5)</div>
+            <div class="hasil">Nilai MAKSIMUM = 9 saat x = 2</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- BAB 2: KOMPOSISI & INVERS -->
+<div class="page" id="page-bab2">
+  <div class="hero"><div class="hero-deco c1"></div><div class="hero-deco c2"></div>
+    <div class="hero-tag">Semester 1 · Bab 2</div>
+    <h1>Komposisi &<br><em>Invers Fungsi</em></h1>
+    <p>Dua konsep yang sering diuji dengan soal yang butuh ketelitian tinggi. Pahami betul urutannya!</p>
+  </div>
+  <div class="content">
+    <div class="sc open">
+      <div class="sc-head" onclick="tog(this)"><div class="sc-icon">🔗</div><h2>2.1 — Komposisi Fungsi: Konsep Mendalam</h2><span class="sc-arrow">▾</span></div>
+      <div class="sc-body">
+        <p><strong>Komposisi fungsi</strong> = menggabungkan dua fungsi sehingga OUTPUT fungsi pertama menjadi INPUT fungsi kedua.</p>
+        <div class="rumus"><div class="rumus-label">📌 Definisi Komposisi</div>
+          <div class="formula">(f∘g)(x) = f(g(x))   ← g dikerjakan DULU, lalu hasilnya dimasukkan ke f
+(g∘f)(x) = g(f(x))   ← f dikerjakan DULU, lalu hasilnya dimasukkan ke g
+
+Baca dari KANAN ke KIRI: pada (f∘g), g dulu baru f!</div>
+        </div>
+        <div class="func-diagram">
+          <div class="func-box"><div class="label">Input</div><div class="val">x</div></div>
+          <div class="func-arrow"><span class="fa-label">g(x)</span></div>
+          <div class="func-box"><div class="label">Hasil g</div><div class="val">g(x)</div></div>
+          <div class="func-arrow"><span class="fa-label">f( )</span></div>
+          <div class="func-box gold"><div class="label">(f∘g)(x)</div><div class="val">f(g(x))</div></div>
+        </div>
+        <div class="info-box"><div class="info-label">Analogi Mesin Berantai</div>
+          Bayangkan dua mesin pabrik. g = mesin pertama (ubah bahan baku), f = mesin kedua (proses produk jadi). Pada (f∘g): bahan → mesin g → produk setengah jadi → mesin f → produk akhir.
+        </div>
+        <h3>Langkah Menghitung (f∘g)(x)</h3>
+        <ol class="step-list">
+          <li>Tulis g(x) terlebih dahulu — ini yang dikerjakan pertama</li>
+          <li>Substitusikan g(x) ke dalam f: ganti setiap x di dalam f dengan ungkapan g(x)</li>
+          <li>Sederhanakan hasilnya secara aljabar</li>
+        </ol>
+        <div class="contoh"><div class="contoh-label">✏️ Contoh Soal Dasar + Pembuktian f∘g ≠ g∘f</div>
+          <div class="soal">Diketahui f(x) = 2x + 1 dan g(x) = x². Tentukan (f∘g)(x) dan (g∘f)(x), lalu buktikan hasilnya berbeda!</div>
+          <button class="jawab-btn" onclick="togJ(this)">👁 Lihat Jawaban</button>
+          <div class="jawaban">
+            <div class="step prose"><strong>(f∘g)(x) = f(g(x)):</strong> g dulu, lalu f</div>
+            <div class="step">g(x) = x² → substitusi ke f: f(x²) = 2(x²)+1 = 2x²+1</div>
+            <div class="step prose"><strong>(g∘f)(x) = g(f(x)):</strong> f dulu, lalu g</div>
+            <div class="step">f(x) = 2x+1 → substitusi ke g: g(2x+1) = (2x+1)² = 4x²+4x+1</div>
+            <div class="hasil">∴ (f∘g)(x) = 2x²+1  ≠  (g∘f)(x) = 4x²+4x+1 → TERBUKTI BERBEDA!</div>
+          </div>
+        </div>
+        <div class="contoh"><div class="contoh-label">✏️ Menghitung Nilai di Titik Tertentu</div>
+          <div class="soal">f(x) = x²−3 dan g(x) = 2x+5. Hitung: (a) (f∘g)(1) dan (b) (g∘f)(−2)</div>
+          <button class="jawab-btn" onclick="togJ(this)">👁 Lihat Jawaban</button>
+          <div class="jawaban">
+            <div class="step prose"><strong>(a)</strong> Hitung g(1) dulu: g(1) = 2(1)+5 = 7</div>
+            <div class="step">Lalu f(7) = 49−3 = 46</div>
+            <div class="step prose"><strong>(b)</strong> Hitung f(−2) dulu: f(−2) = 4−3 = 1</div>
+            <div class="step">Lalu g(1) = 2(1)+5 = 7</div>
+            <div class="hasil">∴ (f∘g)(1) = 46   |   (g∘f)(−2) = 7</div>
+          </div>
+        </div>
+        <div class="contoh"><div class="contoh-label">✏️ Komposisi Tiga Fungsi</div>
+          <div class="soal">f(x) = x+2, g(x) = 3x, h(x) = x². Hitung (f∘g∘h)(x)!</div>
+          <button class="jawab-btn" onclick="togJ(this)">👁 Lihat Jawaban</button>
+          <div class="jawaban">
+            <div class="step prose">Urutan kerjakan: h dulu → g → f (baca kanan ke kiri)</div>
+            <div class="step">h(x) = x²</div>
+            <div class="step">g(h(x)) = g(x²) = 3x²</div>
+            <div class="step">f(g(h(x))) = f(3x²) = 3x²+2</div>
+            <div class="hasil">∴ (f∘g∘h)(x) = 3x² + 2</div>
+          </div>
+        </div>
+        <h3>Sifat-sifat Komposisi Fungsi</h3>
+        <table class="mtable">
+          <tr><th>Sifat</th><th>Rumus</th><th>Catatan</th></tr>
+          <tr><td>Tidak Komutatif</td><td class="mono">f∘g ≠ g∘f</td><td>Urutan SANGAT berpengaruh!</td></tr>
+          <tr><td>Asosiatif</td><td class="mono">(f∘g)∘h = f∘(g∘h)</td><td>Pengelompokan bebas</td></tr>
+          <tr><td>Identitas</td><td class="mono">f∘I = I∘f = f</td><td>I(x)=x adalah fungsi identitas</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="sc">
+      <div class="sc-head" onclick="tog(this)"><div class="sc-icon">🧩</div><h2>2.2 — Mencari Fungsi dari Komposisi (Tipe UAS!)</h2><span class="sc-arrow">▾</span></div>
+      <div class="sc-body">
+        <p>Soal tipe ini: diberikan hasil komposisi dan SALAH SATU fungsi, diminta mencari fungsi yang lain. Ini favorit soal UAS!</p>
+        <h3>Kasus A: Diketahui (f∘g)(x) dan g(x), cari f(x)</h3>
+        <div class="rumus"><div class="rumus-label">📌 Strategi: Substitusi Balik</div>
+          <div class="formula">Misal u = g(x)  →  nyatakan x dalam u
+Substitusikan ke (f∘g)(x) untuk dapat f(u)
+Ganti u dengan x  →  itulah f(x)</div>
+        </div>
+        <div class="contoh"><div class="contoh-label">✏️ Soal UAS Klasik</div>
+          <div class="soal">Diketahui (f∘g)(x) = 4x²−8x+3 dan g(x) = 2x−2. Tentukan f(x)!</div>
+          <button class="jawab-btn" onclick="togJ(this)">👁 Lihat Jawaban</button>
+          <div class="jawaban">
+            <div class="step">Misal u = g(x) = 2x−2  →  x = (u+2)/2</div>
+            <div class="step">f(u) = 4·((u+2)/2)² − 8·((u+2)/2) + 3</div>
+            <div class="step">= (u+2)² − 4(u+2) + 3</div>
+            <div class="step">= u²+4u+4 − 4u−8 + 3  =  u²−1</div>
+            <div class="hasil">∴ f(x) = x² − 1</div>
+            <div class="step prose">✅ Cek: f(g(x)) = (2x−2)²−1 = 4x²−8x+4−1 = 4x²−8x+3 ✓</div>
+          </div>
+        </div>
+        <div class="contoh"><div class="contoh-label">✏️ Variasi Linear</div>
+          <div class="soal">Jika (f∘g)(x) = 6x+5 dan g(x) = 2x+1, tentukan f(x)!</div>
+          <button class="jawab-btn" onclick="togJ(this)">👁 Lihat Jawaban</button>
+          <div class="jawaban">
+            <div class="step">Misal u = 2x+1  →  x = (u−1)/2</div>
+            <div class="step">f(u) = 6·(u−1)/2 + 5 = 3u−3+5 = 3u+2</div>
+            <div class="hasil">∴ f(x) = 3x + 2</div>
+            <div class="step prose">Cek: f(2x+1) = 3(2x+1)+2 = 6x+3+2 = 6x+5 ✓</div>
+          </div>
+        </div>
+        <h3>Kasus B: Diketahui (f∘g)(x) dan f(x), cari g(x)</h3>
+        <div class="contoh"><div class="contoh-label">✏️ Contoh Soal</div>
+          <div class="soal">f(x) = 2x−3 dan (f∘g)(x) = 4x+1. Tentukan g(x)!</div>
+          <button class="jawab-btn" onclick="togJ(this)">👁 Lihat Jawaban</button>
+          <div class="jawaban">
+            <div class="step">f(g(x)) = 4x+1  →  2·g(x)−3 = 4x+1</div>
+            <div class="step">2·g(x) = 4x+4  →  g(x) = 2x+2</div>
+            <div class="hasil">∴ g(x) = 2x + 2</div>
+            <div class="step prose">Cek: f(2x+2) = 2(2x+2)−3 = 4x+4−3 = 4x+1 ✓</div>
+          </div>
+        </div>
+        <div class="contoh"><div class="contoh-label">✏️ Soal Kompleks: Komposisi Fungsi Pecahan</div>
+          <div class="soal">Diketahui f(x) = (x+1)/(x−2) dan (f∘g)(x) = (2x+3)/(x+1). Tentukan g(x)!</div>
+          <button class="jawab-btn" onclick="togJ(this)">👁 Lihat Jawaban</button>
+          <div class="jawaban">
+            <div class="step">f(g(x)) = (2x+3)/(x+1)  →  (g(x)+1)/(g(x)−2) = (2x+3)/(x+1)</div>
+            <div class="step">Cross multiply: (g(x)+1)(x+1) = (2x+3)(g(x)−2)</div>
+            <div class="step">g(x)·x + g(x) + x + 1 = 2x·g(x) − 4x + 3·g(x) − 6</div>
+            <div class="step">g(x)(x+1) − g(x)(2x+3) = −4x−6−x−1 = −5x−7</div>
+            <div class="step">g(x)(x+1−2x−3) = −5x−7  →  g(x)(−x−2) = −5x−7</div>
+            <div class="step">g(x) = (−5x−7)/(−x−2) = (5x+7)/(x+2)</div>
+            <div class="hasil">∴ g(x) = (5x + 7) / (x + 2)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sc">
+      <div class="sc-head" onclick="tog(this)"><div class="sc-icon">↩️</div><h2>2.3 — Invers Fungsi: Konsep, Cara & Soal UAS</h2><span class="sc-arrow">▾</span></div>
+      <div class="sc-body">
+        <p><strong>Fungsi invers f⁻¹</strong> "membalikkan" kerja fungsi f. Jika f(a) = b, maka f⁻¹(b) = a.</p>
+        <div class="func-diagram">
+          <div class="func-box"><div class="label">x = a</div><div class="val">input</div></div>
+          <div class="func-arrow"><span class="fa-label">f → output b</span></div>
+          <div class="func-box gold"><div class="label">f(a) = b</div><div class="val">output</div></div>
+          <div class="func-arrow" style="flex-direction:row-reverse"><span class="fa-label">f⁻¹ → balik ke a</span></div>
+          <div class="func-box"><div class="label">f⁻¹(b) = a</div><div class="val">kembali</div></div>
+        </div>
+        <div class="rumus"><div class="rumus-label">📌 Langkah Mencari f⁻¹(x)</div>
+          <div class="formula">1. Tulis  y = f(x)
+2. Nyatakan x dalam y  (balikkan rumusnya)
+3. Ganti y → x dan x → f⁻¹(x)
+4. Itulah f⁻¹(x)</div>
+        </div>
+        <div class="contoh"><div class="contoh-label">✏️ Invers Fungsi Linear</div>
+          <div class="soal">Cari f⁻¹(x) dari f(x) = 4x − 7</div>
+          <button class="jawab-btn" onclick="togJ(this)">👁 Lihat Jawaban</button>
+          <div class="jawaban">
+            <div class="step">y = 4x−7  →  y+7 = 4x  →  x = (y+7)/4</div>
+            <div class="hasil">∴ f⁻¹(x) = (x + 7) / 4</div>
+          </div>
+        </div>
+        <div class="contoh"><div class="contoh-label">✏️ Invers Fungsi Pecahan — Tipe Paling Sering Keluar!</div>
+          <div class="soal">Cari f⁻¹(x) dari f(x) = (3x + 2) / (x − 4),  x ≠ 4</div>
+          <button class="jawab-btn" onclick="togJ(this)">👁 Lihat Jawaban</button>
+          <div class="jawaban">
+            <div class="step">y = (3x+2)/(x−4)</div>
+            <div class="step">y(x−4) = 3x+2</div>
+            <div class="step">xy − 4y = 3x+2</div>
+            <div class="step">xy − 3x = 4y+2</div>
+            <div class="step">x(y−3) = 4y+2</div>
+            <div class="step">x = (4y+2)/(y−3)</div>
+            <div class="hasil">∴ f⁻¹(x) = (4x + 2) / (x − 3),   x ≠ 3</div>
+          </div>
+        </div>
+        <div class="contoh"><div class="contoh-label">✏️ Soal UAS Gabungan: Invers + Komposisi</div>
+          <div class="soal">f(x) = 2x+3 dan g(x) = x−1. Tentukan: (a) (f∘g)⁻¹(x) dan (b) g⁻¹(f⁻¹(x)), lalu tunjukkan hasilnya sama!</div>
+          <button class="jawab-btn" onclick="togJ(this)">👁 Lihat Jawaban</button>
+          <div class="jawaban">
+            <div class="step prose"><strong>(a) (f∘g)⁻¹(x):</strong></div>
+            <div class="step">(f∘g)(x) = f(x−1) = 2(x−1)+3 = 2x+1</div>
+            <div class="step">Invers: y=2x+1 → x=(y−1)/2  →  (f∘g)⁻¹(x) = (x−1)/2</div>
+            <div class="step prose"><strong>(b) g⁻¹(f⁻¹(x)):</strong></div>
+            <div class="step">f⁻¹(x): y=2x+3 → x=(y−3)/2 → f⁻¹(x)=(x−3)/2</div>
+            <div class="step">g⁻¹(x): y=x−1 → x=y+1 → g⁻¹(x)=x+1</div>
+            <div class="step">g⁻¹(f⁻¹(x)) = g⁻¹((x−3)/2) = (x−3)/2 + 1 = (x−1)/2</div>
+            <div class="hasil">∴ (f∘g)⁻¹(x) = g⁻¹∘f⁻¹(x) = (x−1)/2  → SAMA! ✓</div>
+          </div>
+        </div>
+        <div class="contoh"><div class="contoh-label">✏️ Soal Nilai Invers Tertentu</div>
+          <div class="soal">Jika f(x) = (2x−1)/(x+3), tentukan f⁻¹(3)!</div>
+          <button class="jawab-btn" onclick="togJ(this)">👁 Lihat Jawaban</button>
+          <div class="jawaban">
+            <div class="step">Cari f⁻¹(x) dulu: y=(2x−1)/(x+3) → y(x+3)=2x−1 → xy+3y=2x−1</div>
+            <div class="step">xy−2x = −3y−1 → x(y−2)=−3y−1 → x=(−3y−1)/(y−2)</div>
+            <div class="step">f⁻¹(x) = (−3x−1)/(x−2)</div>
+            <div class="step">f⁻¹(3) = (−9−1)/(3−2) = −10/1 = −10</div>
+            <div class="hasil">∴ f⁻¹(3) = −10</div>
+          </div>
+        </div>
+        <h3>Sifat Penting Invers Fungsi</h3>
+        <div class="rumus"><div class="rumus-label">📌 Hafal ini!</div>
+          <div class="formula">(f∘f⁻¹)(x) = x        ← komposisi dengan invers = identitas
+(f⁻¹)⁻¹(x) = f(x)   ← invers dari invers = fungsi asal
+(f∘g)⁻¹ = g⁻¹∘f⁻¹   ← invers komposisi: URUTAN TERBALIK!</div>
+        </div>
+        <div class="warn-box"><div class="warn-label">⚠️ Tidak Semua Fungsi Punya Invers!</div>
+          Hanya fungsi <strong>bijektif</strong> (satu-satu & onto) yang punya invers. f(x) = x² tidak punya invers di seluruh ℝ karena f(2) = f(−2) = 4.
+        </div>
+      </div>
+    </div>
+
+    <div class="sc">
+      <div class="sc-head" onclick="tog(this)"><div class="sc-icon">🏆</div><h2>2.4 — Soal-soal Kompleks Pilihan UAS</h2><span class="sc-arrow">▾</span></div>
+      <div class="sc-body">
+        <div class="contoh"><div class="contoh-label">✏️ Soal UAS: Komposisi Berulang</div>
+          <div class="soal">Diketahui f(x) = 2x+1. Tentukan (f∘f∘f)(x) yaitu f dikomposisikan 3 kali!</div>
+          <button class="jawab-btn" onclick="togJ(this)">👁 Lihat Jawaban</button>
+          <div class="jawaban">
+            <div class="step">(f∘f)(x) = f(2x+1) = 2(2x+1)+1 = 4x+3</div>
+            <div class="step">(f∘f∘f)(x) = f(4x+3) = 2(4x+3)+1 = 8x+7</div>
+            <div class="hasil">∴ (f∘f∘f)(x) = 8x + 7</div>
+          </div>
+        </div>
+        <div class="contoh"><div class="contoh-label">✏️ Soal: Mencari Domain Invers</div>
+          <div class="soal">f(x) = √(x−3) + 1, tentukan f⁻¹(x) dan domain f⁻¹(x)!</div>
+          <button class="jawab-btn" onclick="togJ(this)">👁 Lihat Jawaban</button>
+          <div class="jawaban">
+            <div class="step">y = √(x−3)+1  →  y−1 = √(x−3)  →  (y−1)² = x−3</div>
+            <div class="step">x = (y−1)² + 3</div>
+            <div class="step">f⁻¹(x) = (x−1)² + 3</div>
+            <div class="step prose">Domain f⁻¹ = Range f. Range f: x≥3 → √(x−3)≥0 → f(x)≥1</div>
+            <div class="hasil">∴ f⁻¹(x) = (x−1)²+3,  domain: x ≥ 1</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- BAB 3: MATRIKS -->
+<div class="page" id="page-bab3">
+  <div class="hero"><div class="hero-deco c1"></div><div class="hero-deco c2"></div>
+    <div class="hero-tag">Semester 1 · Bab 3</div>
+    <h1>Matriks</h1>
+    <p>Dari operasi dasar hingga soal-soal kompleks yang sering keluar di UAS. Pahami visualnya!</p>
+  </div>
+  <div class="content">
+    <div class="sc open">
+      <div class="sc-head" onclick="tog(this)"><div class="sc-icon">📊</div><h2>3.1 — Pengertian, Notasi & Jenis Matriks</h2><span class="sc-arrow">▾</span></div>
+      <div class="sc-body">
+        <p>Matriks adalah susunan bilangan dalam baris dan kolom. Ukuran dinyatakan dengan <span class="fh">m × n</span> (m baris, n kolom). Elemen baris ke-i kolom ke-j ditulis <span class="fh">aᵢⱼ</span>.</p>
+        <div class="matrix-wrap">
+          <div class="matrix-block">
+            <div class="matrix-name">A (2×3)</div>
+            <div class="matrix"><span class="matrix-bracket-l">[</span>
+              <div class="matrix-inner" style="grid-template-columns:repeat(3,1fr)">
+                <span>1</span><span>2</span><span>3</span>
+                <span>4</span><span>5</span><span>6</span>
+              </div><span class="matrix-bracket-r">]</span>
+            </div>
+          </div>
+          <div class="matrix-block">
+            <div class="matrix-name">Matriks Identitas I₂</div>
+            <div class="matrix"><span class="matrix-bracket-l">[</span>
+              <div class="matrix-inner" style="grid-template-columns:repeat(2,1fr)">
+                <span class="lo">1</span><span>0</span>
+                <span>0</span><span class="lo">1</span>
+              </div><span class="matrix-bracket-r">]</span>
+            </div>
+          </div>
+          <div class="matrix-block">
+            <div class="matrix-name">Matriks Segitiga Atas</div>
+            <div class="matrix"><span class="matrix-bracket-l">[</span>
+              <div class="matrix-inner" style="grid-template-columns:repeat(3,1fr)">
+                <span class="hi">1</span><span>2</span><span>3</span>
+                <span>0</span><span class="hi">4</span><span>5</span>
+                <span>0</span><span>0</span><span class="hi">6</span>
+              </div><span class="matrix-bracket-r">]</span>
+            </div>
+          </div>
+        </div>
+        <table class="mtable">
+          <tr><th>Jenis</th><th>Definisi & Ciri</th></tr>
+          <tr><td>Baris</td><td>Hanya 1 baris, misal [2  5  −1]</td></tr>
+          <tr><td>Kolom</td><td>Hanya 1 kolom</td></tr>
+          <tr><td>Persegi (n×n)</td><td>Jumlah baris = jumlah kolom</td></tr>
+          <tr><td>Nol</td><td>Semua elemen = 0</td></tr>
+          <tr><td>Identitas (I)</td><td>Diagonal utama = 1, lainnya = 0. Sifat: AI = IA = A</td></tr>
+          <tr><td>Diagonal</td><td>Semua elemen di luar diagonal utama = 0</td></tr>
+          <tr><td>Segitiga Atas/Bawah</td><td>Elemen di bawah/atas diagonal = 0</td></tr>
+          <tr><td>Simetri</td><td>aᵢⱼ = aⱼᵢ untuk semua i,j (sama dengan transposenya)</td></tr>
+        </table>
+        <h3>Transpose Matriks (Aᵀ)</h3>
+        <p>Transpose diperoleh dengan menukar baris ↔ kolom. Elemen aᵢⱼ berpindah ke posisi aⱼᵢ.</p>
+        <div class="matrix-wrap">
+          <div class="matrix-block"><div class="matrix-name">A (2×3)</div>
+            <div class="matrix"><span class="matrix-bracket-l">[</span>
+              <div class="matrix-inner" style="grid-template-columns:repeat(3,1fr)">
+                <span class="hi">1</span><span class="hi">2</span><span class="hi">3</span>
+                <span class="lo">4</span><span class="lo">5</span><span class="lo">6</span>
+              </div><span class="matrix-bracket-r">]</span>
+            </div>
+          </div>
+          <div class="matrix-eq">→ Aᵀ →</div>
+          <div class="matrix-block"><div class="matrix-name">Aᵀ (3×2)</div>
+            <div class="matrix"><span class="matrix-bracket-l">[</span>
+              <div class="matrix-inner" style="grid-template-columns:repeat(2,1fr)">
+                <span class="hi">1</span><span class="lo">4</span>
+                <span class="hi">2</span><span class="lo">5</span>
+                <span class="hi">3</span><span class="lo">6</span>
+              </div><span class="matrix-bracket-r">]</span>
+            </div>
+          </div>
+        </div>
+        <div class="rumus"><div class="rumus-label">📌 Sifat Transpose</div>
+          <div class="formula">(Aᵀ)ᵀ = A       (AB)ᵀ = BᵀAᵀ  (urutan terbalik!)
+(A+B)ᵀ = Aᵀ+Bᵀ  (kA)ᵀ = kAᵀ</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sc">
+      <div class="sc-head" onclick="tog(this)"><div class="sc-icon">➕</div><h2>3.2 — Penjumlahan, Pengurangan & Perkalian Skalar</h2><span class="sc-arrow">▾</span></div>
+      <div class="sc-body">
+        <div class="warn-box"><div class="warn-label">⚠️ Syarat!</div>Penjumlahan/pengurangan hanya bisa jika <strong>ordo kedua matriks sama</strong>!</div>
+        <div class="rumus"><div class="rumus-label">📌 Cara Hitung</div>
+          <div class="formula">A + B : jumlahkan elemen pada posisi yang SAMA (i,j)
+A − B : kurangkan elemen pada posisi yang SAMA (i,j)
+k · A : kalikan SEMUA elemen dengan skalar k</div>
+        </div>
+        <div class="contoh"><div class="contoh-label">✏️ Operasi Gabungan: 2A − B</div>
+          <div class="soal">A = [[3,−1],[2,4]] dan B = [[−1,5],[0,3]]. Hitung 2A − B!</div>
+          <button class="jawab-btn" onclick="togJ(this)">👁 Lihat Jawaban</button>
+          <div class="jawaban">
+            <div class="step">2A = [[6,−2],[4,8]]</div>
+            <div class="step">2A−B = [[6−(−1), −2−5],[4−0, 8−3]] = [[7,−7],[4,5]]</div>
+            <div class="hasil">∴ 2A − B = [[7, −7], [4, 5]]</div>
+          </div>
+        </div>
+        <div class="contoh"><div class="contoh-label">✏️ Soal UAS: Mencari Matriks X</div>
+          <div class="soal">Jika 2X + A = B dengan A = [[1,3],[2,−1]] dan B = [[5,−1],[4,3]], cari X!</div>
+          <button class="jawab-btn" onclick="togJ(this)">👁 Lihat Jawaban</button>
+          <div class="jawaban">
+            <div class="step">2X = B−A = [[5−1,−1−3],[4−2,3−(−1)]] = [[4,−4],[2,4]]</div>
+            <div class="step">X = ½·[[4,−4],[2,4]] = [[2,−2],[1,2]]</div>
+            <div class="hasil">∴ X = [[2, −2], [1, 2]]</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sc">
+      <div class="sc-head" onclick="tog(this)"><div class="sc-icon">✖️</div><h2>3.3 — Perkalian Matriks (Baris × Kolom)</h2><span class="sc-arrow">▾</span></div>
+      <div class="sc-body">
+        <div class="warn-box"><div class="warn-label">⚠️ Syarat Perkalian</div>A (m×<strong>n</strong>) × B (<strong>n</strong>×p): <strong>kolom A harus = baris B</strong>! Hasil berukuran m×p.</div>
+        <p>Elemen hasil (i,j) = jumlah perkalian elemen baris-i dari A dengan elemen kolom-j dari B.</p>
+        <div class="matrix-wrap">
+          <div class="matrix-block"><div class="matrix-name">A (2×2)</div>
+            <div class="matrix"><span class="matrix-bracket-l">[</span>
+              <div class="matrix-inner" style="grid-template-columns:repeat(2,1fr)">
+                <span class="hi">a</span><span class="hi">b</span>
+                <span>c</span><span>d</span>
+              </div><span class="matrix-bracket-r">]</span>
+            </div>
+          </div>
+          <div class="matrix-eq">×</div>
+          <div class="matrix-block"><div class="matrix-name">B (2×2)</div>
+            <div class="matrix"><span class="matrix-bracket-l">[</span>
+              <div class="matrix-inner" style="grid-template-columns:repeat(2,1fr)">
+                <span class="lo">e</span><span>f</span>
+                <span class="lo">g</span><span>h</span>
+              </div><span class="matrix-bracket-r">]</span>
+            </div>
+          </div>
+          <div class="matrix-eq">=</div>
+          <div class="matrix-block"><div class="matrix-name">AB (2×2)</div>
+            <div class="matrix"><span class="matrix-bracket-l">[</span>
+              <div class="matrix-inner" style="grid-template-columns:repeat(2,1fr);font-size:0.72rem">
+                <span>ae+bg</span><span>af+bh</span>
+                <span>ce+dg</span><span>cf+dh</span>
+              </div><span class="matrix-bracket-r">]</span>
+            </div>
+          </div>
+        </div>
+        <div class="contoh"><div class="contoh-label">✏️ Perkalian 2×2</div>
+          <div class="soal">Hitung AB jika A = [[2,1],[3,4]] dan B = [[1,0],[−1,2]]</div>
+          <button class="jawab-btn" onclick="togJ(this)">👁 Lihat Jawaban</button>
+          <div class="jawaban">
+            <div class="step">(1,1): 2×1 + 1×(−1) = 2−1 = 1</div>
+            <div class="step">(1,2): 2×0 + 1×2 = 2</div>
+            <div class="step">(2,1): 3×1 + 4×(−1) = −1</div>
+            <div class="step">(2,2): 3×0 + 4×2 = 8</div>
+            <div class="hasil">∴ AB = [[1, 2], [−1, 8]]</div>
+          </div>
+        </div>
+        <div class="contoh"><div class="contoh-label">✏️ Soal UAS: Mencari nilai k dari perkalian matriks</div>
+          <div class="soal">Jika A = [[2,k],[1,3]] dan B = [[1,2],[−1,1]], tentukan k agar elemen (1,1) dari AB = 0!</div>
+          <button class="jawab-btn" onclick="togJ(this)">👁 Lihat Jawaban</button>
+          <div class="jawaban">
+            <div class="step">Elemen (1,1) AB = 2×1 + k×(−1) = 2−k</div>
+            <div class="step">Syarat: 2−k = 0  →  k = 2</div>
+            <div class="hasil">∴ k = 2</div>
+          </div>
+        </div>
+        <div class="contoh"><div class="contoh-label">✏️ Perkalian Ordo Berbeda (2×3 × 3×2)</div>
+          <div class="soal">A = [[1,2,3],[4,5,6]] (ordo 2×3) dan B = [[1,0],[0,1],[1,1]] (ordo 3×2). Hitung AB!</div>
+          <button class="jawab-btn" onclick="togJ(this)">👁 Lihat Jawaban</button>
+          <div class="jawaban">
+            <div class="step prose">Kolom A=3 = Baris B → bisa dikali → Hasil ordo 2×2</div>
+            <div class="step">(1,1): 1×1+2×0+3×1 = 4</div>
+            <div class="step">(1,2): 1×0+2×1+3×1 = 5</div>
+            <div class="step">(2,1): 4×1+5×0+6×1 = 10</div>
+            <div class="step">(2,2): 4×0+5×1+6×1 = 11</div>
+            <div class="hasil">∴ AB = [[4, 5], [10, 11]]</div>
+          </div>
+        </div>
+        <div class="info-box"><div class="info-label">Sifat Penting Perkalian Matriks</div>
+          AB ≠ BA (tidak komutatif, umumnya)<br>
+          A(BC) = (AB)C (asosiatif)<br>
+          AI = IA = A (elemen identitas)<br>
+          A(B+C) = AB+AC (distributif)
+        </div>
+      </div>
+    </div>
+
+    <div class="sc">
+      <div class="sc-head" onclick="tog(this)"><div class="sc-icon">🔢</div><h2>3.4 — Determinan (2×2 dan Sarrus 3×3)</h2><span class="sc-arrow">▾</span></div>
+      <div class="sc-body">
+        <div class="rumus"><div class="rumus-label">📌 Determinan 2×2</div>
+          <div class="formula">det [[a,b],[c,d]]  =  ad − bc
+
+Ingat: diagonal utama (↘) DIKURANG diagonal sekunder (↙)</div>
+        </div>
+        <div class="contoh"><div class="contoh-label">✏️ Latihan Cepat Determinan 2×2</div>
+          <div class="soal">Hitung det(A) dan det(B): A = [[5,2],[3,4]] dan B = [[6,3],[2,1]]</div>
+          <button class="jawab-btn" onclick="togJ(this)">👁 Lihat Jawaban</button>
+          <div class="jawaban">
+            <div class="step">|A| = 5×4−2×3 = 20−6 = 14</div>
+            <div class="step">|B| = 6×1−3×2 = 6−6 = 0 → B SINGULAR, tidak punya invers</div>
+            <div class="hasil">∴ det(A) = 14  |  det(B) = 0</div>
+          </div>
+        </div>
+        <h3>Determinan 3×3 — Metode Sarrus</h3>
+        <div class="rumus"><div class="rumus-label">📌 Metode Sarrus — Penting!</div>
+          <div class="formula">|a b c|
+|d e f|  =  (aei + bfg + cdh) − (ceg + afh + bdi)
+|g h i|
+
+Cara Sarrus:
+Tulis ulang kolom 1 & 2 di sebelah kanan matriks:
+|a b c | a b|
+|d e f | d e|
+|g h i | g h|
+
+Kalikan diagonal ke kanan-bawah (↘): +aei, +bfg, +cdh
+Kalikan diagonal ke kiri-bawah  (↙): −ceg, −afh, −bdi
+det = (jumlah ↘) − (jumlah ↙)</div>
+        </div>
+        <div class="contoh"><div class="contoh-label">✏️ Determinan 3×3 dengan Sarrus</div>
+          <div class="soal">Hitung det(A) jika A = [[2,1,−1],[1,3,2],[−1,2,1]]</div>
+          <button class="jawab-btn" onclick="togJ(this)">👁 Lihat Jawaban</button>
+          <div class="jawaban">
+            <div class="step prose">Diagonal ↘ (positif):</div>
+            <div class="step">2×3×1=6  |  1×2×(−1)=−2  |  (−1)×1×2=−2  → Jumlah = 2</div>
+            <div class="step prose">Diagonal ↙ (negatif):</div>
+            <div class="step">(−1)×3×(−1)=3  |  2×2×2=8  |  1×1×1=1  → Jumlah = 12</div>
+            <div class="step">det(A) = 2 − 12 = −10</div>
+            <div class="hasil">∴ det(A) = −10</div>
+          </div>
+        </div>
+        <h3>Sifat-sifat Determinan</h3>
+        <table class="mtable">
+          <tr><th>Sifat</th><th>Rumus</th><th>Catatan</th></tr>
+          <tr><td>Transpose</td><td class="mono">det(Aᵀ) = det(A)</td><td>Transpose tidak ubah determinan</td></tr>
+          <tr><td>Perkalian</td><td class="mono">det(AB) = det(A)·det(B)</td><td>Berlaku untuk matriks persegi</td></tr>
+          <tr><td>Invers</td><td class="mono">det(A⁻¹) = 1/det(A)</td><td>Hanya jika det(A) ≠ 0</td></tr>
+          <tr><td>Skalar (n×n)</td><td class="mono">det(kA) = kⁿ·det(A)</td><td>n = ordo matriks!</td></tr>
+          <tr><td>Tukar 2 baris</td><td class="mono">det berubah tanda (×−1)</td><td>Operasi baris elementer</td></tr>
+          <tr><td>Baris/kolom sama</td><td class="mono">det = 0</td><td>Matriks singular</td></tr>
+        </table>
+        <div class="contoh"><div class="contoh-label">✏️ Soal Sifat Determinan — Tipe UAS</div>
+          <div class="soal">Matriks A berukuran 3×3 dengan det(A) = 4. Tentukan: (a) det(2A), (b) det(Aᵀ), (c) det(A⁻¹), (d) det(A²)</div>
+          <button class="jawab-btn" onclick="togJ(this)">👁 Lihat Jawaban</button>
+          <div class="jawaban">
+            <div class="step">(a) det(2A) = 2³·det(A) = 8×4 = 32</div>
+            <div class="step">(b) det(Aᵀ) = det(A) = 4</div>
+            <div class="step">(c) det(A⁻¹) = 1/det(A) = 1/4</div>
+            <div class="step">(d) det(A²) = det(A·A) = det(A)·det(A) = 4×4 = 16</div>
+            <div class="hasil">∴ 32 | 4 | ¼ | 16</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sc">
+      <div class="sc-head" onclick="tog(this)"><div class="sc-icon">🔄</div><h2>3.5 — Invers Matriks & Penerapannya pada SPL</h2><span class="sc-arrow">▾</span></div>
+      <div class="sc-body">
+        <div class="info-box"><div class="info-label">Syarat Ada Invers</div>A punya invers (A⁻¹) <strong>hanya jika det(A) ≠ 0</strong>. Sifat: A·A⁻¹ = A⁻¹·A = I</div>
+        <div class="rumus"><div class="rumus-label">📌 Rumus Invers Matriks 2×2</div>
+          <div class="formula">A = [[a,b],[c,d]]
+
+A⁻¹ = (1/det(A)) · [[d, −b], [−c, a]]
+
+Langkah:
+1. TUKAR posisi a dan d (diagonal utama)
+2. UBAH TANDA b dan c (beri negatif)
+3. BAGI semua elemen dengan det(A)</div>
+        </div>
+        <div class="contoh"><div class="contoh-label">✏️ Mencari Invers 2×2</div>
+          <div class="soal">Tentukan A⁻¹ dari A = [[3,1],[5,2]]</div>
+          <button class="jawab-btn" onclick="togJ(this)">👁 Lihat Jawaban</button>
+          <div class="jawaban">
+            <div class="step">det(A) = 3×2−1×5 = 6−5 = 1</div>
+            <div class="step">A⁻¹ = (1/1)·[[2,−1],[−5,3]] = [[2,−1],[−5,3]]</div>
+            <div class="step prose">Cek: A·A⁻¹ = [[3,1],[5,2]]·[[2,−1],[−5,3]]</div>
+            <div class="step">= [[6+(−5), −3+3],[10+(−10), −5+6]] = [[1,0],[0,1]] = I ✓</div>
+            <div class="hasil">∴ A⁻¹ = [[2, −1], [−5, 3]]</div>
+          </div>
+        </div>
+        <h3>Menyelesaikan SPL: AX = B → X = A⁻¹B</h3>
+        <div class="contoh"><div class="contoh-label">✏️ SPL 2 Variabel via Matriks</div>
+          <div class="soal">Selesaikan: 3x + y = 11 dan 5x + 2y = 19</div>
+          <button class="jawab-btn" onclick="togJ(this)">👁 Lihat Jawaban</button>
+          <div class="jawaban">
+            <div class="step">Bentuk matriks: [[3,1],[5,2]]·[[x],[y]] = [[11],[19]]</div>
+            <div class="step">det(A)=1, A⁻¹=[[2,−1],[−5,3]]</div>
+            <div class="step">X = A⁻¹·B = [[2,−1],[−5,3]]·[[11],[19]]</div>
+            <div class="step">= [[22−19],[−55+57]] = [[3],[2]]</div>
+            <div class="hasil">∴ x = 3,  y = 2</div>
+          </div>
+        </div>
+        <div class="contoh"><div class="contoh-label">✏️ Soal Kompleks: AX = B, Cari X</div>
+          <div class="soal">A = [[2,1],[3,2]], B = [[5,3],[8,5]]. Jika AX = B, cari matriks X!</div>
+          <button class="jawab-btn" onclick="togJ(this)">👁 Lihat Jawaban</button>
+          <div class="jawaban">
+            <div class="step">det(A) = 4−3 = 1 → A⁻¹ = [[2,−1],[−3,2]]</div>
+            <div class="step">X = A⁻¹·B = [[2,−1],[−3,2]]·[[5,3],[8,5]]</div>
+            <div class="step">(1,1):10−8=2  (1,2):6−5=1  (2,1):−15+16=1  (2,2):−9+10=1</div>
+            <div class="hasil">∴ X = [[2, 1], [1, 1]]</div>
+          </div>
+        </div>
+        <div class="contoh"><div class="contoh-label">✏️ Soal Kompleks: XA = B (Urutan berbeda!)</div>
+          <div class="soal">XA = B dengan A = [[1,2],[0,1]] dan B = [[3,5],[1,2]]. Cari X! (Ingat: X = B·A⁻¹)</div>
+          <button class="jawab-btn" onclick="togJ(this)">👁 Lihat Jawaban</button>
+          <div class="jawaban">
+            <div class="step prose">XA=B → kalikan kanan kedua ruas dengan A⁻¹: X = B·A⁻¹</div>
+            <div class="step">det(A)=1 → A⁻¹=[[1,−2],[0,1]]</div>
+            <div class="step">X = [[3,5],[1,2]]·[[1,−2],[0,1]]</div>
+            <div class="step">(1,1):3+0=3  (1,2):−6+5=−1  (2,1):1+0=1  (2,2):−2+2=0</div>
+            <div class="hasil">∴ X = [[3, −1], [1, 0]]</div>
+            <div class="step prose">Cek: XA = [[3,−1],[1,0]]·[[1,2],[0,1]] = [[3,5],[1,2]] = B ✓</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sc">
+      <div class="sc-head" onclick="tog(this)"><div class="sc-icon">🏆</div><h2>3.6 — Soal-soal Kompleks Tipe UAS Matriks</h2><span class="sc-arrow">▾</span></div>
+      <div class="sc-body">
+        <div class="contoh"><div class="contoh-label">✏️ UAS: Mencari Elemen dari Persamaan Matriks</div>
+          <div class="soal">[[a,2],[1,b]] + [[3,−1],[c,4]] = [[5,1],[4,7]]. Tentukan a, b, c!</div>
+          <button class="jawab-btn" onclick="togJ(this)">👁 Lihat Jawaban</button>
+          <div class="jawaban">
+            <div class="step">a+3=5 → a=2</div>
+            <div class="step">1+c=4 → c=3</div>
+            <div class="step">b+4=7 → b=3</div>
+            <div class="hasil">∴ a = 2,  b = 3,  c = 3</div>
+          </div>
+        </div>
+        <div class="contoh"><div class="contoh-label">✏️ UAS: Determinan Perkalian — Pembuktian</div>
+          <div class="soal">A = [[2,3],[1,2]], B = [[1,−1],[−1,2]]. Hitung det(AB) dan det(A)·det(B), buktikan sama!</div>
+          <button class="jawab-btn" onclick="togJ(this)">👁 Lihat Jawaban</button>
+          <div class="jawaban">
+            <div class="step">AB = [[2−3, −2+6],[1−2, −1+4]] = [[−1,4],[−1,3]]</div>
+            <div class="step">det(AB) = (−1)(3)−(4)(−1) = −3+4 = 1</div>
+            <div class="step">det(A) = 4−3=1  |  det(B) = 2−1=1  →  det(A)·det(B)=1</div>
+            <div class="hasil">det(AB) = det(A)·det(B) = 1 → TERBUKTI ✓</div>
+          </div>
+        </div>
+        <div class="contoh"><div class="contoh-label">✏️ UAS: Mencari m agar Matriks Singular</div>
+          <div class="soal">Untuk nilai m berapa A = [[m,3],[2,m−1]] tidak punya invers?</div>
+          <button class="jawab-btn" onclick="togJ(this)">👁 Lihat Jawaban</button>
+          <div class="jawaban">
+            <div class="step prose">Tidak punya invers ↔ det(A) = 0</div>
+            <div class="step">det(A) = m(m−1)−6 = m²−m−6 = 0</div>
+            <div class="step">(m−3)(m+2) = 0 → m=3 atau m=−2</div>
+            <div class="hasil">∴ A singular saat m = 3 atau m = −2</div>
+          </div>
+        </div>
+        <div class="contoh"><div class="contoh-label">✏️ UAS: Matriks Kuadrat A² dan Persamaan Matriks</div>
+          <div class="soal">Diketahui A = [[1,1],[0,2]]. Hitung A² dan tunjukkan A² − 3A + 2I = O!</div>
+          <button class="jawab-btn" onclick="togJ(this)">👁 Lihat Jawaban</button>
+          <div class="jawaban">
+            <div class="step">A² = A·A = [[1,1],[0,2]]·[[1,1],[0,2]] = [[1,3],[0,4]]</div>
+            <div class="step">3A = [[3,3],[0,6]]</div>
+            <div class="step">2I = [[2,0],[0,2]]</div>
+            <div class="step">A²−3A+2I = [[1,3],[0,4]]−[[3,3],[0,6]]+[[2,0],[0,2]]</div>
+            <div class="step">= [[1−3+2, 3−3+0],[0−0+0, 4−6+2]] = [[0,0],[0,0]] = O ✓</div>
+            <div class="hasil">∴ A² − 3A + 2I = O  → TERBUKTI!</div>
+          </div>
+        </div>
+        <div class="contoh"><div class="contoh-label">✏️ UAS: SPL 3 Variabel</div>
+          <div class="soal">Selesaikan SPL: x+y+z=6, 2x−y+z=3, x+2y−z=2</div>
+          <button class="jawab-btn" onclick="togJ(this)">👁 Lihat Jawaban</button>
+          <div class="jawaban">
+            <div class="step prose">Eliminasi (1) dan (2): kurang (2)−(1):</div>
+            <div class="step">x−2y = −3  ...(4)</div>
+            <div class="step prose">Eliminasi (1) dan (3): (1)+(3):</div>
+            <div class="step">2x+3y = 8  ...(5)</div>
+            <div class="step prose">Dari (4): x = 2y−3. Substitusi ke (5):</div>
+            <div class="step">2(2y−3)+3y=8 → 7y=14 → y=2</div>
+            <div class="step">x = 2(2)−3 = 1  |  z = 6−1−2 = 3</div>
+            <div class="hasil">∴ x = 1,  y = 2,  z = 3</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- BAB 4: LINGKARAN -->
+<div class="page" id="page-bab4">
+  <div class="hero"><div class="hero-deco c1"></div><div class="hero-deco c2"></div>
+    <div class="hero-tag">Semester 2 · Bab 4</div>
+    <h1>Persamaan<br><em>Lingkaran</em></h1>
+    <p>Dua bentuk persamaan, cara mengubahnya, posisi titik & garis, garis singgung — semua lengkap!</p>
+  </div>
+  <div class="content">
+    <div class="sc open">
+      <div class="sc-head" onclick="tog(this)"><div class="sc-icon">⭕</div><h2>4.1 — Dua Bentuk Persamaan Lingkaran</h2><span class="sc-arrow">▾</span></div>
+      <div class="sc-body">
+        <p>Lingkaran = himpunan semua titik yang berjarak sama (r) dari titik pusat. Ada dua cara menuliskan persamaannya.</p>
+        <div class="rumus"><div class="rumus-label">📌 Bentuk Standar (Baku)</div>
+          <div class="formula">(x − a)² + (y − b)² = r²
+
+Pusat: (a, b)    Jari-jari: r
+
+Kasus khusus — pusat di O(0,0): x² + y² = r²</div>
+        </div>
+        <div class="rumus"><div class="rumus-label">📌 Bentuk Umum</div>
+          <div class="formula">x² + y² + Dx + Ey + F = 0
+
+Pusat:     (−D/2 ,  −E/2)
+Jari-jari:  r = √( (D/2)² + (E/2)² − F )
+
+Syarat ada lingkaran: (D/2)² + (E/2)² − F > 0</div>
+        </div>
+        <div class="info-box"><div class="info-label">Hubungan Dua Bentuk</div>
+          Standar → Umum: ekspansi (kalikan kuadratnya).<br>
+          Umum → Standar: <strong>lengkapkan kuadrat sempurna</strong> (pelajari di 4.2).
+        </div>
+        <div class="contoh"><div class="contoh-label">✏️ Membaca Persamaan Bentuk Standar</div>
+          <div class="soal">Tentukan pusat dan jari-jari: (a) (x−3)²+(y+5)²=49 dan (b) (x+1)²+y²=16</div>
+          <button class="jawab-btn" onclick="togJ(this)">👁 Lihat Jawaban</button>
+          <div class="jawaban">
+            <div class="step prose"><strong>(a)</strong> Bandingkan: (x−3)²+(y−(−5))²=49</div>
+            <div class="step">a=3, b=−5, r=√49=7  →  Pusat (3,−5), r=7</div>
+            <div class="step prose"><strong>(b)</strong> (x−(−1))²+(y−0)²=16</div>
+            <div class="step">a=−1, b=0, r=4  →  Pusat (−1,0), r=4</div>
+            <div class="hasil">∴ (a) Pusat(3,−5) r=7  |  (b) Pusat(−1,0) r=4</div>
+          </div>
+        </div>
+        <div class="contoh"><div class="contoh-label">✏️ Bentuk Umum — Langsung Pakai Rumus</div>
+          <div class="soal">Tentukan pusat dan jari-jari: x²+y²−8x+6y+9=0</div>
+          <button class="jawab-btn" onclick="togJ(this)">👁 Lihat Jawaban</button>
+          <div class="jawaban">
+            <div class="step">D=−8, E=6, F=9</div>
+            <div class="step">Pusat: (−D/2, −E/2) = (4, −3)</div>
+            <div class="step">r = √((8/2)²+(6/2)²−9) = √(16+9−9) = √16 = 4</div>
+            <div class="hasil">∴ Pusat (4, −3),  r = 4</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sc">
+      <div class="sc-head" onclick="tog(this)"><div class="sc-icon">🔄</div><h2>4.2 — Mengubah Bentuk: Umum ↔ Standar</h2><span class="sc-arrow">▾</span></div>
+      <div class="sc-body">
+        <h3>Bentuk Umum → Standar: Lengkapkan Kuadrat Sempurna</h3>
+        <ol class="step-list">
+          <li>Kelompokkan suku x dan suku y secara terpisah</li>
+          <li>Pindahkan konstanta F ke ruas kanan</li>
+          <li>Untuk suku x: tambah <span class="fh">(D/2)²</span> di kedua ruas</li>
+          <li>Untuk suku y: tambah <span class="fh">(E/2)²</span> di kedua ruas</li>
+          <li>Faktorkan sisi kiri → bentuk (x±p)²+(y±q)² = r²</li>
+        </ol>
+        <div class="contoh"><div class="contoh-label">✏️ Bentuk Umum → Standar (Lengkapkan Kuadrat)</div>
+          <div class="soal">Ubah ke bentuk standar: x²+y²+4x−10y−7=0. Tentukan pusat dan jari-jari!</div>
+          <button class="jawab-btn" onclick="togJ(this)">👁 Lihat Jawaban</button>
+          <div class="jawaban">
+            <div class="step">(x²+4x) + (y²−10y) = 7</div>
+            <div class="step">Lengkapkan x: tambah (4/2)²=4 di kedua ruas</div>
+            <div class="step">Lengkapkan y: tambah (−10/2)²=25 di kedua ruas</div>
+            <div class="step">(x²+4x+4) + (y²−10y+25) = 7+4+25 = 36</div>
+            <div class="step">(x+2)² + (y−5)² = 36</div>
+            <div class="hasil">∴ Pusat (−2, 5),  r = 6</div>
+          </div>
+        </div>
+        <div class="contoh"><div class="contoh-label">✏️ Standar → Umum (Ekspansi)</div>
+          <div class="soal">Ubah ke bentuk umum: (x−3)²+(y+2)²=25</div>
+          <button class="jawab-btn" onclick="togJ(this)">👁 Lihat Jawaban</button>
+          <div class="jawaban">
+            <div class="step">x²−6x+9 + y²+4y+4 = 25</div>
+            <div class="step">x²+y²−6x+4y + (9+4−25) = 0</div>
+            <div class="hasil">∴ x² + y² − 6x + 4y − 12 = 0</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sc">
+      <div class="sc-head" onclick="tog(this)"><div class="sc-icon">🔨</div><h2>4.3 — Menentukan Persamaan Lingkaran dari Kondisi Tertentu</h2><span class="sc-arrow">▾</span></div>
+      <div class="sc-body">
+        <h3>A. Dari Pusat dan Jari-jari (Langsung)</h3>
+        <div class="contoh"><div class="contoh-label">✏️ Contoh Soal</div>
+          <div class="soal">Tulis persamaan lingkaran berpusat (−1, 4) dengan r = 3√2</div>
+          <button class="jawab-btn" onclick="togJ(this)">👁 Lihat Jawaban</button>
+          <div class="jawaban">
+            <div class="step">(x+1)² + (y−4)² = (3√2)² = 18</div>
+            <div class="hasil">∴ (x+1)² + (y−4)² = 18</div>
+          </div>
+        </div>
+        <h3>B. Dari Pusat dan Satu Titik yang Dilalui</h3>
+        <div class="rumus"><div class="rumus-label">📌 Cara</div>
+          <div class="formula">r = jarak pusat ke titik = √((x₁−a)² + (y₁−b)²)
+Lalu masukkan ke bentuk standar</div>
+        </div>
+        <div class="contoh"><div class="contoh-label">✏️ Contoh Soal</div>
+          <div class="soal">Lingkaran berpusat (2,−1) dan melalui titik (5,3). Tentukan persamaannya!</div>
+          <button class="jawab-btn" onclick="togJ(this)">👁 Lihat Jawaban</button>
+          <div class="jawaban">
+            <div class="step">r = √((5−2)²+(3+1)²) = √(9+16) = 5</div>
+            <div class="step">(x−2)² + (y+1)² = 25</div>
+            <div class="hasil">∴ (x−2)² + (y+1)² = 25</div>
+          </div>
+        </div>
+        <h3>C. Dari Ujung Diameter (2 Titik)</h3>
+        <div class="rumus"><div class="rumus-label">📌 Rumus Persamaan dari Titik Ujung Diameter</div>
+          <div class="formula">Titik A(x₁,y₁) dan B(x₂,y₂) ujung diameter:
+(x−x₁)(x−x₂) + (y−y₁)(y−y₂) = 0
+
+Pusat = titik tengah AB = ((x₁+x₂)/2, (y₁+y₂)/2)
+r     = ½ |AB|</div>
+        </div>
+        <div class="contoh"><div class="contoh-label">✏️ Lingkaran dari Diameter</div>
+          <div class="soal">Diameter AB dengan A(1,2) dan B(5,−4). Tentukan persamaan lingkarannya!</div>
+          <button class="jawab-btn" onclick="togJ(this)">👁 Lihat Jawaban</button>
+          <div class="jawaban">
+            <div class="step">(x−1)(x−5) + (y−2)(y+4) = 0</div>
+            <div class="step">x²−6x+5 + y²+2y−8 = 0</div>
+            <div class="hasil">∴ x² + y² − 6x + 2y − 3 = 0</div>
+            <div class="step prose">Pusat = titik tengah = (3, −1), r=√(9+1+3)=√13</div>
+          </div>
+        </div>
+        <h3>D. Melalui Tiga Titik (Soal Paling Kompleks!)</h3>
+        <div class="contoh"><div class="contoh-label">✏️ Lingkaran Melalui 3 Titik — Tipe Soal UAS</div>
+          <div class="soal">Tentukan persamaan lingkaran yang melalui A(1,1), B(3,1), dan C(3,3)!</div>
+          <button class="jawab-btn" onclick="togJ(this)">👁 Lihat Jawaban</button>
+          <div class="jawaban">
+            <div class="step prose">Pakai bentuk umum x²+y²+Dx+Ey+F=0, substitusi tiap titik:</div>
+            <div class="step">A(1,1): 1+1+D+E+F=0 → D+E+F = −2 ...(1)</div>
+            <div class="step">B(3,1): 9+1+3D+E+F=0 → 3D+E+F = −10 ...(2)</div>
+            <div class="step">C(3,3): 9+9+3D+3E+F=0 → 3D+3E+F = −18 ...(3)</div>
+            <div class="step">(2)−(1): 2D=−8 → D=−4</div>
+            <div class="step">(3)−(2): 2E=−8 → E=−4</div>
+            <div class="step">Dari (1): −4+(−4)+F=−2 → F=6</div>
+            <div class="hasil">∴ x²+y²−4x−4y+6=0 → Pusat (2,2), r=√(4+4−6)=√2</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sc">
+      <div class="sc-head" onclick="tog(this)"><div class="sc-icon">📍</div><h2>4.4 — Posisi Titik & Posisi Garis Terhadap Lingkaran</h2><span class="sc-arrow">▾</span></div>
+      <div class="sc-body">
+        <h3>Posisi Titik P(x₁,y₁)</h3>
+        <div class="rumus"><div class="rumus-label">📌 Cara Menentukan</div>
+          <div class="formula">Hitung k:
+  Bentuk standar: k = (x₁−a)² + (y₁−b)² − r²
+  Bentuk umum:   k = x₁² + y₁² + Dx₁ + Ey₁ + F
+
+k < 0  →  titik di DALAM lingkaran
+k = 0  →  titik di ATAS lingkaran (pada lingkaran)
+k > 0  →  titik di LUAR lingkaran</div>
+        </div>
+        <div class="contoh"><div class="contoh-label">✏️ Posisi 3 Titik Berbeda</div>
+          <div class="soal">Tentukan posisi A(3,1), B(0,0), C(5,−1) terhadap lingkaran x²+y²−4x+2y−4=0</div>
+          <button class="jawab-btn" onclick="togJ(this)">👁 Lihat Jawaban</button>
+          <div class="jawaban">
+            <div class="step prose">Rumus k = x²+y²−4x+2y−4</div>
+            <div class="step">k_A = 9+1−12+2−4 = −4 &lt; 0 → A di DALAM</div>
+            <div class="step">k_B = 0+0−0+0−4 = −4 &lt; 0 → B di DALAM</div>
+            <div class="step">k_C = 25+1−20−2−4 = 0 → C tepat PADA lingkaran</div>
+            <div class="hasil">∴ A dan B di dalam,  C tepat pada lingkaran</div>
+          </div>
+        </div>
+        <h3>Posisi Garis terhadap Lingkaran</h3>
+        <div class="rumus"><div class="rumus-label">📌 Cara: Substitusi + Diskriminan</div>
+          <div class="formula">Substitusi persamaan garis ke persamaan lingkaran
+→ dapat persamaan kuadrat dalam x atau y
+→ hitung D = b²−4ac:
+
+D > 0  →  garis MEMOTONG  (2 titik persekutuan)
+D = 0  →  garis MENYINGGUNG (1 titik persekutuan)
+D < 0  →  garis TIDAK MEMOTONG/MENYINGGUNG</div>
+        </div>
+        <div class="contoh"><div class="contoh-label">✏️ Posisi Garis</div>
+          <div class="soal">Tentukan posisi garis y = x+1 terhadap lingkaran x²+y²=9!</div>
+          <button class="jawab-btn" onclick="togJ(this)">👁 Lihat Jawaban</button>
+          <div class="jawaban">
+            <div class="step">Substitusi y=x+1: x²+(x+1)²=9 → 2x²+2x−8=0 → x²+x−4=0</div>
+            <div class="step">D = 1²−4(1)(−4) = 1+16 = 17 &gt; 0</div>
+            <div class="hasil">∴ Garis MEMOTONG lingkaran di 2 titik</div>
+          </div>
+        </div>
+        <div class="contoh"><div class="contoh-label">✏️ Soal UAS: Mencari k agar Garis Menyinggung</div>
+          <div class="soal">Tentukan nilai k agar garis y = 2x+k menyinggung lingkaran x²+y²=5!</div>
+          <button class="jawab-btn" onclick="togJ(this)">👁 Lihat Jawaban</button>
+          <div class="jawaban">
+            <div class="step">Substitusi: x²+(2x+k)²=5 → 5x²+4kx+(k²−5)=0</div>
+            <div class="step">Agar menyinggung: D=0 → (4k)²−4·5·(k²−5)=0</div>
+            <div class="step">16k²−20k²+100=0 → −4k²+100=0 → k²=25</div>
+            <div class="hasil">∴ k = 5 atau k = −5</div>
+          </div>
+        </div>
+        <div class="contoh"><div class="contoh-label">✏️ Soal UAS: Titik Persekutuan Garis dan Lingkaran</div>
+          <div class="soal">Tentukan koordinat titik potong garis y = x+1 dengan lingkaran x²+y²=9!</div>
+          <button class="jawab-btn" onclick="togJ(this)">👁 Lihat Jawaban</button>
+          <div class="jawaban">
+            <div class="step">Dari soal sebelumnya: x²+x−4=0 → x = (−1±√17)/2</div>
+            <div class="step">x₁=(−1+√17)/2, y₁=x₁+1=(1+√17)/2</div>
+            <div class="step">x₂=(−1−√17)/2, y₂=x₂+1=(1−√17)/2</div>
+            <div class="hasil">∴ Titik potong: ((−1+√17)/2, (1+√17)/2) dan ((−1−√17)/2, (1−√17)/2)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sc">
+      <div class="sc-head" onclick="tog(this)"><div class="sc-icon">📏</div><h2>4.5 — Garis Singgung Lingkaran (3 Kasus Lengkap)</h2><span class="sc-arrow">▾</span></div>
+      <div class="sc-body">
+        <p>Garis singgung = garis yang menyentuh lingkaran di <strong>tepat satu titik</strong> dan tegak lurus jari-jari di titik singgung.</p>
+        <h3>Kasus 1: Titik Singgung P(x₁,y₁) Diketahui (ada di lingkaran)</h3>
+        <div class="rumus"><div class="rumus-label">📌 Rumus Garis Singgung di Titik (x₁,y₁)</div>
+          <div class="formula">Lingkaran x²+y² = r²:
+  x·x₁ + y·y₁ = r²
+
+Lingkaran x²+y²+Dx+Ey+F = 0:
+  xx₁ + yy₁ + D(x+x₁)/2 + E(y+y₁)/2 + F = 0
+
+Lingkaran (x−a)²+(y−b)² = r²:
+  (x₁−a)(x−a) + (y₁−b)(y−b) = r²</div>
+        </div>
+        <div class="contoh"><div class="contoh-label">✏️ Garis Singgung di Titik pada Lingkaran</div>
+          <div class="soal">Tentukan garis singgung x²+y²=25 di titik (3,4)!</div>
+          <button class="jawab-btn" onclick="togJ(this)">👁 Lihat Jawaban</button>
+          <div class="jawaban">
+            <div class="step prose">Cek: 3²+4²=25 ✓ (titik ada di lingkaran)</div>
+            <div class="step">Garis singgung: x·3 + y·4 = 25</div>
+            <div class="hasil">∴ 3x + 4y = 25</div>
+          </div>
+        </div>
+        <div class="contoh"><div class="contoh-label">✏️ Garis Singgung — Bentuk Umum</div>
+          <div class="soal">Tentukan garis singgung x²+y²−6x+4y−3=0 di titik A(6,1)! Cek dulu apakah A ada di lingkaran.</div>
+          <button class="jawab-btn" onclick="togJ(this)">👁 Lihat Jawaban</button>
+          <div class="jawaban">
+            <div class="step">Cek: 36+1−36+4−3=2 ≠ 0 → A tidak tepat di lingkaran</div>
+            <div class="step prose">Cek pusat dan r: D=−6, E=4, F=−3 → Pusat(3,−2), r=√(9+4+3)=4</div>
+            <div class="step prose">Coba A(7,−2): (7−3)²+(−2+2)²=16=r² ✓ → titik A yang benar adalah (7,−2)</div>
+            <div class="step">Garis singgung di (7,−2): (7−3)(x−3)+(−2+2)(y+2)=16 → 4(x−3)=16 → x=7</div>
+            <div class="hasil">∴ Garis singgung: x = 7</div>
+          </div>
+        </div>
+        <h3>Kasus 2: Gradien Garis Singgung Diketahui</h3>
+        <div class="rumus"><div class="rumus-label">📌 Garis Singgung Gradien m ke x²+y²=r²</div>
+          <div class="formula">y = mx ± r√(1 + m²)
+
+Untuk (x−a)²+(y−b)²=r²:
+y−b = m(x−a) ± r√(1+m²)</div>
+          <div class="ket"><li>Ada 2 garis singgung untuk setiap nilai m (tanda ±)</li></div>
+        </div>
+        <div class="contoh"><div class="contoh-label">✏️ Garis Singgung dengan Gradien Tertentu</div>
+          <div class="soal">Tentukan garis singgung (x−1)²+(y+2)²=10 yang bergradien 3!</div>
+          <button class="jawab-btn" onclick="togJ(this)">👁 Lihat Jawaban</button>
+          <div class="jawaban">
+            <div class="step">a=1, b=−2, r=√10, m=3</div>
+            <div class="step">y+2 = 3(x−1) ± √10·√(1+9)</div>
+            <div class="step">y+2 = 3x−3 ± √10·√10 = 3x−3 ± 10</div>
+            <div class="step">y = 3x+5  atau  y = 3x−15</div>
+            <div class="hasil">∴ y = 3x + 5  dan  y = 3x − 15</div>
+          </div>
+        </div>
+        <h3>Kasus 3: Garis Singgung dari Titik di Luar Lingkaran</h3>
+        <div class="contoh"><div class="contoh-label">✏️ Soal UAS: Garis Singgung dari Titik Eksternal</div>
+          <div class="soal">Tentukan persamaan garis singgung x²+y²=5 yang melalui titik P(1,3)! (Cek dulu P di luar lingkaran)</div>
+          <button class="jawab-btn" onclick="togJ(this)">👁 Lihat Jawaban</button>
+          <div class="jawaban">
+            <div class="step">Cek: 1+9=10 &gt; 5 → P di luar lingkaran ✓</div>
+            <div class="step prose">Misalkan garis: y = mx+c, melalui P(1,3): 3=m+c → c=3−m</div>
+            <div class="step prose">Syarat tangent ke x²+y²=5: jarak pusat ke garis = r</div>
+            <div class="step">|c|/√(1+m²) = √5 → (3−m)² = 5(1+m²)</div>
+            <div class="step">9−6m+m² = 5+5m² → 4m²+6m−4=0 → 2m²+3m−2=0</div>
+            <div class="step">(2m−1)(m+2)=0 → m=½ atau m=−2</div>
+            <div class="step">m=½: c=5/2 → y=½x+5/2 → x−2y+5=0</div>
+            <div class="step">m=−2: c=5 → y=−2x+5 → 2x+y−5=0</div>
+            <div class="hasil">∴ Garis singgung: x−2y+5=0 dan 2x+y−5=0</div>
+          </div>
+        </div>
+        <div class="contoh"><div class="contoh-label">✏️ UAS: Panjang Garis Singgung dari Titik Luar</div>
+          <div class="soal">Hitung panjang garis singgung dari P(5,4) ke lingkaran x²+y²−2x+4y−4=0!</div>
+          <button class="jawab-btn" onclick="togJ(this)">👁 Lihat Jawaban</button>
+          <div class="jawaban">
+            <div class="step prose">Panjang garis singgung dari P(x₁,y₁) = √k, dimana k = nilai persamaan di titik P</div>
+            <div class="step">k = 5²+4²−2(5)+4(4)−4 = 25+16−10+16−4 = 43</div>
+            <div class="step">Panjang = √43</div>
+            <div class="hasil">∴ Panjang garis singgung = √43 satuan</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- BAB 5: PELUANG -->
+<div class="page" id="page-bab5">
+  <div class="hero"><div class="hero-deco c1"></div><div class="hero-deco c2"></div>
+    <div class="hero-tag">Semester 2 · Bab 5</div>
+    <h1>Peluang</h1>
+    <p>Kaidah pencacahan, permutasi, kombinasi, dan menghitung peluang — semua dijelaskan dari dasar!</p>
+  </div>
+  <div class="content">
+    <div class="sc open">
+      <div class="sc-head" onclick="tog(this)"><div class="sc-icon">🔢</div><h2>5.1 — Kaidah Pencacahan & Faktorial</h2><span class="sc-arrow">▾</span></div>
+      <div class="sc-body">
+        <div class="rumus"><div class="rumus-label">📌 Aturan Perkalian</div>
+          <div class="formula">Total cara = n₁ × n₂ × n₃ × ... × nₖ
+
+Gunakan saat ada beberapa tahap yang harus dilakukan berurutan.</div>
+        </div>
+        <div class="rumus"><div class="rumus-label">📌 Faktorial</div>
+          <div class="formula">n! = n × (n−1) × (n−2) × ... × 2 × 1
+0! = 1   (definisi)
+
+5! = 120,  4! = 24,  3! = 6,  2! = 2,  1! = 1</div>
+        </div>
+        <div class="contoh"><div class="contoh-label">✏️ Contoh Soal Kaidah Perkalian</div>
+          <div class="soal">Dari kota A ke B ada 3 jalan, dari B ke C ada 4 jalan. Berapa cara perjalanan A→C→A (pulang lewat jalan berbeda)?</div>
+          <button class="jawab-btn" onclick="togJ(this)">👁 Lihat Jawaban</button>
+          <div class="jawaban">
+            <div class="step">A→B: 3 cara | B→C: 4 cara | C→B: 3 cara (sisa) | B→A: 2 cara (sisa)</div>
+            <div class="step">Total = 3 × 4 × 3 × 2 = 72 cara</div>
+            <div class="hasil">∴ Ada 72 cara perjalanan pulang-pergi lewat jalan berbeda</div>
+          </div>
+        </div>
+        <div class="contoh"><div class="contoh-label">✏️ Soal Angka & Syarat</div>
+          <div class="soal">Dari angka {1,2,3,4,5}, dibuat bilangan 3 angka berbeda. Berapa banyak bilangan yang bisa dibuat?</div>
+          <button class="jawab-btn" onclick="togJ(this)">👁 Lihat Jawaban</button>
+          <div class="jawaban">
+            <div class="step">Posisi ratusan: 5 pilihan</div>
+            <div class="step">Posisi puluhan: 4 pilihan (sisa, tidak boleh sama)</div>
+            <div class="step">Posisi satuan: 3 pilihan</div>
+            <div class="step">Total = 5 × 4 × 3 = 60</div>
+            <div class="hasil">∴ Ada 60 bilangan 3 angka berbeda</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sc">
+      <div class="sc-head" onclick="tog(this)"><div class="sc-icon">📋</div><h2>5.2 — Permutasi: Urutan Diperhatikan!</h2><span class="sc-arrow">▾</span></div>
+      <div class="sc-body">
+        <div class="info-box"><div class="info-label">Kunci Permutasi</div>
+          Permutasi = <strong>menyusun/mengurutkan</strong>. AB ≠ BA (dianggap berbeda).<br>
+          Kata kunci di soal: "susunan", "urutan", "posisi berbeda", "jabatan berbeda".
+        </div>
+        <div class="rumus"><div class="rumus-label">📌 Rumus-rumus Permutasi</div>
+          <div class="formula">Permutasi biasa:     ₙPᵣ = n! / (n−r)!
+Permutasi siklis:    P = (n−1)!
+Permutasi unsur sama: P = n! / (n₁! × n₂! × ...)</div>
+        </div>
+        <div class="contoh"><div class="contoh-label">✏️ Permutasi Biasa</div>
+          <div class="soal">Dari 6 orang, dipilih ketua, sekretaris, dan bendahara OSIS. Berapa banyak susunan?</div>
+          <button class="jawab-btn" onclick="togJ(this)">👁 Lihat Jawaban</button>
+          <div class="jawaban">
+            <div class="step">n=6, r=3 → ₆P₃ = 6!/3! = 720/6 = 120</div>
+            <div class="hasil">∴ Ada 120 susunan pengurus berbeda</div>
+          </div>
+        </div>
+        <div class="contoh"><div class="contoh-label">✏️ Permutasi dengan Syarat Posisi</div>
+          <div class="soal">Dari angka {1,2,3,4,5}, bilangan 3 angka berbeda: (a) yang genap, (b) yang lebih dari 300!</div>
+          <button class="jawab-btn" onclick="togJ(this)">👁 Lihat Jawaban</button>
+          <div class="jawaban">
+            <div class="step prose"><strong>(a) Genap</strong> → angka satuan harus 2 atau 4 (2 pilihan)</div>
+            <div class="step">Sisa 2 posisi dari 4 angka lain: ₄P₂ = 12</div>
+            <div class="step">Total = 2 × 12 = 24</div>
+            <div class="step prose"><strong>(b) Lebih dari 300</strong> → angka ratusan harus 3,4,5 (3 pilihan)</div>
+            <div class="step">Sisa 2 posisi dari 4 angka lain: ₄P₂ = 12</div>
+            <div class="step">Total = 3 × 12 = 36</div>
+            <div class="hasil">∴ (a) 24 bilangan genap  |  (b) 36 bilangan > 300</div>
+          </div>
+        </div>
+        <div class="contoh"><div class="contoh-label">✏️ Permutasi Siklis</div>
+          <div class="soal">5 orang akan duduk mengelilingi meja bundar. Berapa banyak susunannya?</div>
+          <button class="jawab-btn" onclick="togJ(this)">👁 Lihat Jawaban</button>
+          <div class="jawaban">
+            <div class="step prose">Melingkar → satu orang dianggap tetap sebagai patokan</div>
+            <div class="step">P = (5−1)! = 4! = 24</div>
+            <div class="hasil">∴ Ada 24 susunan duduk melingkar</div>
+          </div>
+        </div>
+        <div class="contoh"><div class="contoh-label">✏️ Permutasi Unsur Sama</div>
+          <div class="soal">Berapa banyak susunan huruf berbeda dari kata "STATISTIKA"?</div>
+          <button class="jawab-btn" onclick="togJ(this)">👁 Lihat Jawaban</button>
+          <div class="jawaban">
+            <div class="step">STATISTIKA = 10 huruf: S=3, T=3, A=2, I=1, K=1</div>
+            <div class="step">P = 10! / (3! × 3! × 2!) = 3628800 / (6×6×2) = 3628800/72 = 50400</div>
+            <div class="hasil">∴ Ada 50.400 susunan huruf berbeda</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sc">
+      <div class="sc-head" onclick="tog(this)"><div class="sc-icon">🎯</div><h2>5.3 — Kombinasi: Urutan Tidak Penting!</h2><span class="sc-arrow">▾</span></div>
+      <div class="sc-body">
+        <div class="info-box"><div class="info-label">Kunci Kombinasi</div>
+          Kombinasi = <strong>memilih/membentuk kelompok</strong>. {A,B} = {B,A} (sama saja).<br>
+          Kata kunci: "dipilih", "kelompok", "tim", "panitia", "kombinasi".
+        </div>
+        <div class="rumus"><div class="rumus-label">📌 Rumus Kombinasi</div>
+          <div class="formula">C(n,r) = ₙCᵣ = n! / (r! × (n−r)!)
+
+Sifat penting:
+  C(n,r) = C(n, n−r)    ← simetri
+  C(n,0) = C(n,n) = 1   ← tepi
+  C(n,1) = n             ← pilih satu</div>
+        </div>
+        <div class="contoh"><div class="contoh-label">✏️ Kombinasi Dasar</div>
+          <div class="soal">Dari 10 siswa, dipilih 4 untuk mewakili sekolah. Berapa banyak cara pemilihan?</div>
+          <button class="jawab-btn" onclick="togJ(this)">👁 Lihat Jawaban</button>
+          <div class="jawaban">
+            <div class="step">C(10,4) = 10!/(4!·6!) = (10×9×8×7)/(4×3×2×1) = 5040/24 = 210</div>
+            <div class="hasil">∴ Ada 210 cara pemilihan</div>
+          </div>
+        </div>
+        <div class="contoh"><div class="contoh-label">✏️ Kombinasi dengan Syarat — Klasik UAS</div>
+          <div class="soal">Dari 5 pria dan 4 wanita, dipilih panitia 4 orang. Berapa cara jika harus ada tepat 2 wanita?</div>
+          <button class="jawab-btn" onclick="togJ(this)">👁 Lihat Jawaban</button>
+          <div class="jawaban">
+            <div class="step prose">Tepat 2 wanita → 2 pria + 2 wanita</div>
+            <div class="step">Pilih 2 pria dari 5: C(5,2) = 10</div>
+            <div class="step">Pilih 2 wanita dari 4: C(4,2) = 6</div>
+            <div class="step">Total = 10 × 6 = 60</div>
+            <div class="hasil">∴ Ada 60 cara memilih panitia dengan tepat 2 wanita</div>
+          </div>
+        </div>
+        <div class="contoh"><div class="contoh-label">✏️ Kombinasi Geometri — Tipe Unik</div>
+          <div class="soal">Dari 7 titik pada sebuah lingkaran, berapa banyak: (a) tali busur, (b) segitiga, (c) segi empat yang bisa dibentuk?</div>
+          <button class="jawab-btn" onclick="togJ(this)">👁 Lihat Jawaban</button>
+          <div class="jawaban">
+            <div class="step">(a) Tali busur = pilih 2 titik: C(7,2) = 21</div>
+            <div class="step">(b) Segitiga = pilih 3 titik: C(7,3) = 35</div>
+            <div class="step">(c) Segi empat = pilih 4 titik: C(7,4) = 35</div>
+            <div class="hasil">∴ (a) 21  (b) 35  (c) 35</div>
+          </div>
+        </div>
+        <h3>Membedakan Permutasi vs Kombinasi</h3>
+        <table class="mtable">
+          <tr><th>Situasi</th><th>Jenis</th><th>Alasan</th></tr>
+          <tr><td>Memilih ketua, wakil, sekretaris dari 10 orang</td><td>Permutasi</td><td>Jabatan berbeda = urutan penting</td></tr>
+          <tr><td>Memilih 3 orang dari 10 untuk satu tim</td><td>Kombinasi</td><td>Semua anggota setara = urutan tidak penting</td></tr>
+          <tr><td>Menyusun 4 warna bendera dari 6 warna</td><td>Permutasi</td><td>Urutan warna membedakan bendera</td></tr>
+          <tr><td>Memilih 4 warna untuk membuat kalung</td><td>Kombinasi</td><td>Urutan warna pada kalung tidak relevan</td></tr>
+          <tr><td>Berapa kode PIN 4 digit dari 0-9</td><td>Permutasi</td><td>1234 ≠ 4321, urutan penting</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="sc">
+      <div class="sc-head" onclick="tog(this)"><div class="sc-icon">🎲</div><h2>5.4 — Peluang: Dasar, Komplemen & Kejadian Majemuk</h2><span class="sc-arrow">▾</span></div>
+      <div class="sc-body">
+        <div class="rumus"><div class="rumus-label">📌 Semua Rumus Peluang</div>
+          <div class="formula">P(A) = n(A)/n(S)              ← peluang dasar
+P(Aᶜ) = 1 − P(A)            ← komplemen / "bukan A"
+P(A∪B) = P(A)+P(B)−P(A∩B)  ← A ATAU B
+P(A∩B) = P(A)×P(B)          ← A DAN B (jika A,B BEBAS)
+P(A|B) = P(A∩B)/P(B)        ← A jika B sudah terjadi (bersyarat)</div>
+        </div>
+        <div class="info-box"><div class="info-label">Interpretasi Nilai Peluang</div>
+          P = 0 → mustahil terjadi | P = 0,5 → kemungkinan sama | P = 1 → pasti terjadi<br>
+          Selalu: 0 ≤ P(A) ≤ 1
+        </div>
+        <div class="contoh"><div class="contoh-label">✏️ Peluang Dasar + Komplemen</div>
+          <div class="soal">Dadu dilempar sekali. Hitung: (a) P(muncul 3), (b) P(muncul genap), (c) P(tidak muncul 6)</div>
+          <button class="jawab-btn" onclick="togJ(this)">👁 Lihat Jawaban</button>
+          <div class="jawaban">
+            <div class="step">n(S) = 6</div>
+            <div class="step">(a) n({3})=1 → P = 1/6</div>
+            <div class="step">(b) n({2,4,6})=3 → P = 3/6 = 1/2</div>
+            <div class="step">(c) P(tidak 6) = 1−P(6) = 1−1/6 = 5/6</div>
+            <div class="hasil">∴ (a) 1/6  (b) 1/2  (c) 5/6</div>
+          </div>
+        </div>
+        <div class="contoh"><div class="contoh-label">✏️ Peluang Gabungan (A ATAU B)</div>
+          <div class="soal">Dari 52 kartu bridge, diambil 1 kartu. Hitung P(King ATAU Kartu Merah)!</div>
+          <button class="jawab-btn" onclick="togJ(this)">👁 Lihat Jawaban</button>
+          <div class="jawaban">
+            <div class="step">P(King) = 4/52  |  P(Merah) = 26/52  |  P(King Merah) = 2/52</div>
+            <div class="step">P(King ∪ Merah) = 4/52 + 26/52 − 2/52 = 28/52 = 7/13</div>
+            <div class="hasil">∴ P = 7/13 ≈ 53,8%</div>
+          </div>
+        </div>
+        <div class="contoh"><div class="contoh-label">✏️ Peluang Kejadian Bebas</div>
+          <div class="soal">Koin dilempar 3 kali. Hitung: (a) P(ketiganya angka), (b) P(tepat 2 gambar)</div>
+          <button class="jawab-btn" onclick="togJ(this)">👁 Lihat Jawaban</button>
+          <div class="jawaban">
+            <div class="step prose">(a) Tiap lemparan bebas, P(angka) = 1/2</div>
+            <div class="step">P(AAA) = 1/2 × 1/2 × 1/2 = 1/8</div>
+            <div class="step prose">(b) Tepat 2 gambar: susunan GGA, GAG, AGG</div>
+            <div class="step">Tiap susunan: (1/2)³ = 1/8</div>
+            <div class="step">P = C(3,2) × (1/2)² × (1/2)¹ = 3 × 1/8 = 3/8</div>
+            <div class="hasil">∴ (a) 1/8  (b) 3/8</div>
+          </div>
+        </div>
+        <div class="contoh"><div class="contoh-label">✏️ Peluang Bersyarat — Tanpa Pengembalian</div>
+          <div class="soal">Kantong berisi 3 bola merah dan 2 bola biru. Diambil 2 bola berurutan tanpa pengembalian. Hitung P(keduanya merah)!</div>
+          <button class="jawab-btn" onclick="togJ(this)">👁 Lihat Jawaban</button>
+          <div class="jawaban">
+            <div class="step">P(M₁) = 3/5</div>
+            <div class="step">P(M₂|M₁) = 2/4 = 1/2 (setelah 1 merah diambil, sisa 2 merah dari 4)</div>
+            <div class="step">P(M₁ ∩ M₂) = P(M₁) × P(M₂|M₁) = 3/5 × 1/2 = 3/10</div>
+            <div class="hasil">∴ P(keduanya merah) = 3/10</div>
+          </div>
+        </div>
+        <div class="contoh"><div class="contoh-label">✏️ Soal UAS Peluang: Gabungan Kombinasi + Peluang</div>
+          <div class="soal">Dari 5 pria dan 3 wanita, dipilih 2 orang secara acak. Hitung peluang terpilih setidaknya 1 wanita!</div>
+          <button class="jawab-btn" onclick="togJ(this)">👁 Lihat Jawaban</button>
+          <div class="jawaban">
+            <div class="step">Total cara pilih 2 dari 8: C(8,2) = 28</div>
+            <div class="step prose">Cara termudah: P(≥1 wanita) = 1 − P(tidak ada wanita)</div>
+            <div class="step">P(0 wanita) = C(5,2)/C(8,2) = 10/28 = 5/14</div>
+            <div class="step">P(≥1 wanita) = 1 − 5/14 = 9/14</div>
+            <div class="hasil">∴ P(setidaknya 1 wanita) = 9/14 ≈ 64,3%</div>
+          </div>
+        </div>
+
+        <h3>Rangkuman Kapan Pakai Apa</h3>
+        <table class="mtable">
+          <tr><th>Kata Kunci Soal</th><th>Rumus yang Dipakai</th></tr>
+          <tr><td>susunan / urutan / jabatan berbeda</td><td>Permutasi ₙPᵣ</td></tr>
+          <tr><td>duduk melingkar / mengelilingi</td><td>Permutasi Siklis (n−1)!</td></tr>
+          <tr><td>ada huruf/unsur yang sama</td><td>Permutasi Unsur Sama: n!/(n₁!n₂!...)</td></tr>
+          <tr><td>pilih / kelompok / tim / panitia</td><td>Kombinasi ₙCᵣ</td></tr>
+          <tr><td>peluang / kemungkinan terjadi</td><td>P(A) = n(A)/n(S)</td></tr>
+          <tr><td>peluang tidak terjadi / bukan A</td><td>Komplemen: 1−P(A)</td></tr>
+          <tr><td>A atau B terjadi</td><td>P(A∪B) = P(A)+P(B)−P(A∩B)</td></tr>
+          <tr><td>A dan B terjadi, kejadian bebas</td><td>P(A∩B) = P(A)×P(B)</td></tr>
+          <tr><td>tanpa pengembalian / jika diketahui</td><td>Bersyarat: P(A|B) = P(A∩B)/P(B)</td></tr>
+          <tr><td>setidaknya / minimal satu</td><td>1 − P(tidak ada satupun)</td></tr>
+        </table>
+        <div class="warn-box"><div class="warn-label">⚠️ Tips UAS Terakhir</div>
+          <strong>Permutasi vs Kombinasi:</strong> Tanya dirimu — "apakah urutan mempengaruhi hasilnya?" Jika YA → Permutasi. Jika TIDAK → Kombinasi.<br>
+          <strong>Peluang "setidaknya/minimal":</strong> Hampir selalu lebih mudah dihitung sebagai 1 − P(kebalikannya).
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /main -->
+
+<script>
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  document.getElementById('nav-'+id).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function tog(header){
+  header.parentElement.classList.toggle('open');
+}
+function togJ(btn){
+  const j=btn.nextElementSibling;
+  const open=j.style.display==='block';
+  j.style.display=open?'none':'block';
+  btn.textContent=open?'👁 Lihat Jawaban':'🙈 Sembunyikan';
+}
+function toggleSidebar(){
+  document.getElementById('sidebar').classList.toggle('open');
+}
+</script>
+</body>
+</html>
